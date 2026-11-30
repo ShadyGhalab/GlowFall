@@ -815,3 +815,16 @@ main[id],main section[id]{scroll-margin-top:0}
 
 /* Mobile action layout and readable product previews. */
 .hero-actions a{min-height:44px}.hero-actions a:focus-visible{outline:3px solid #ffd36d;outline-offset:4px}.shrine-art-grid figure{overflow-wrap:anywhere}@media(max-width:480px){.hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.hero-actions>a{width:100%;box-sizing:border-box;justify-content:center}.web-demo-stage[data-game="chain"]{padding:.65rem}.web-demo-stage[data-game="chain"] .web-demo-board{width:100%;box-sizing:border-box}.shrine-art-grid figure{padding:.5rem}.shrine-art-grid figcaption{font-size:.85rem}}
+
+
+/* Lantern atlas: wider gallery plates with region-colored framing. */
+.lantern-gallery-section .lantern-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.5rem)}
+.lantern-gallery-section .lantern-gallery figure{display:flex;flex-direction:column;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#8c613b40,transparent 70%),#171125;border:1px solid #ffd36d66;box-shadow:0 8px 0 #0c0815,0 18px 46px #0006}
+.lantern-gallery-section .lantern-gallery figure:nth-child(3n+2){border-color:#5de8d177;background:radial-gradient(ellipse at 50% 0%,#286b6355,transparent 70%),#171125}
+.lantern-gallery-section .lantern-gallery figure:nth-child(3n){border-color:#b98aff88;background:radial-gradient(ellipse at 50% 0%,#67479255,transparent 70%),#171125}
+.lantern-gallery-section .lantern-gallery a{padding:.6rem;background:transparent;border-radius:16px;flex:1;display:grid;place-items:center;min-height:0}
+.lantern-gallery-section .lantern-gallery img{display:block;width:100%;height:auto;max-height:580px;object-fit:contain}
+.lantern-gallery-section .lantern-gallery figcaption{padding:1rem;align-items:center;border-top:1px solid #ffd36d30}
+.lantern-gallery-section .lantern-gallery figcaption strong{font-family:Georgia,serif;font-size:clamp(1rem,2vw,1.35rem)}.lantern-gallery-section .lantern-gallery figcaption small{font-size:.86rem}
+@media(max-width:740px){.lantern-gallery-section .lantern-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.lantern-gallery-section .lantern-gallery{grid-template-columns:minmax(0,1fr);max-width:360px;margin-inline:auto}.lantern-gallery-section .lantern-gallery figcaption{display:flex}}
