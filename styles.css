@@ -828,3 +828,29 @@ main[id],main section[id]{scroll-margin-top:0}
 .lantern-gallery-section .lantern-gallery figcaption strong{font-family:Georgia,serif;font-size:clamp(1rem,2vw,1.35rem)}.lantern-gallery-section .lantern-gallery figcaption small{font-size:.86rem}
 @media(max-width:740px){.lantern-gallery-section .lantern-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.lantern-gallery-section .lantern-gallery{grid-template-columns:minmax(0,1fr);max-width:360px;margin-inline:auto}.lantern-gallery-section .lantern-gallery figcaption{display:flex}}
+
+
+/* Guided-play lesson and milestone cards: website-only achievements. */
+.demo-play-guide,.demo-personal-records{--demo-panel:#181024;--demo-card:#271b37;--demo-accent:#ffd36d;--demo-ink:#fff3e3;--demo-line:#b3926a;--demo-base:#100b1b;box-sizing:border-box;min-width:0;color:var(--demo-ink);background:var(--demo-panel);border:1px solid var(--demo-line);border-radius:18px;padding:clamp(.8rem,2vw,1.1rem);margin-block:0 1rem}
+.demo-personal-records{margin-block:1.25rem 0}
+.demo-play-guide summary{color:var(--demo-accent);font-weight:850;font-size:.96rem;cursor:pointer;min-height:44px;line-height:1.5;padding:.5rem .1rem;overflow-wrap:anywhere}
+.demo-play-guide[open] summary{border-bottom:1px solid var(--demo-line);margin-bottom:.8rem}
+.demo-guide-body h3,.demo-personal-records h3{margin:0 0 .65rem;color:var(--demo-ink);font-size:clamp(1.05rem,3vw,1.3rem);line-height:1.3}
+.demo-guide-body p,.demo-personal-records>p{color:var(--demo-ink);font-size:.87rem;line-height:1.5;overflow-wrap:anywhere;margin:.55rem 0}
+.demo-guide-body .demo-guide-label{font-size:.72rem;color:var(--demo-accent);font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+.demo-guide-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;margin-block:.8rem}
+.demo-play-guide .demo-guide-choices button,.demo-play-guide .demo-guide-body>button,.demo-personal-records>button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:.6rem .8rem;border:1px solid var(--demo-line);background:var(--demo-card);color:var(--demo-ink);border-radius:8px;font:700 .88rem/1.35 system-ui;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.demo-guide-choices button:disabled:not([data-correct]){opacity:.62;cursor:default}
+.demo-play-guide .demo-guide-choices button[data-correct=true]{background:var(--demo-accent);color:var(--demo-base);border-color:var(--demo-accent);opacity:1}
+.demo-play-guide .demo-guide-body>button,.demo-personal-records>button{margin:.35rem .35rem .1rem 0}
+.demo-play-guide .demo-guide-body>button[hidden],.demo-personal-records>button[hidden]{display:none}
+.demo-play-guide :is(button,summary):focus-visible,.demo-personal-records button:focus-visible{outline:3px solid var(--demo-accent);outline-offset:3px}
+.demo-guide-feedback{min-height:1.4em}
+.demo-record-grid{display:grid;gap:.7rem;margin-block:.9rem}
+.demo-record-card{min-width:0;border:1px solid var(--demo-line);border-radius:12px;padding:.8rem;background:var(--demo-card);display:grid;gap:.35rem}
+.demo-record-title{display:block;color:var(--demo-accent);font-size:1rem;font-weight:850}
+.demo-record-detail{display:block;color:var(--demo-ink);font-size:.83rem;overflow-wrap:anywhere}
+.demo-milestone-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-top:.35rem}
+.demo-milestone{display:flex;align-items:center;min-width:0;min-height:44px;justify-content:center;padding:.45rem .3rem;border:1px dashed var(--demo-line);border-radius:9px;color:var(--demo-ink);background:var(--demo-base);font:700 .72rem/1.35 system-ui;text-align:center;overflow-wrap:anywhere}
+.demo-milestone[data-earned=true]{border:1px solid var(--demo-accent);color:var(--demo-ink);background:var(--demo-card);box-shadow:inset 0 0 0 1px var(--demo-accent)}
+@media(max-width:420px){.demo-milestone-track{grid-template-columns:minmax(0,1fr)}.demo-milestone{justify-content:flex-start;min-height:34px;padding:.5rem .65rem;text-align:left}.demo-personal-records>button,.demo-play-guide .demo-guide-body>button{width:100%;margin-right:0}}
