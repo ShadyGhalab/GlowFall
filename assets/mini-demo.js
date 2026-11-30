@@ -3,6 +3,37 @@
 const root=document.querySelector('[data-game="chain"]'); if(!root)return;
 const cells=[...root.querySelectorAll('[data-cell]')], status=root.querySelector('.web-demo-status'), progress=root.querySelector('[data-progress]'), score=root.querySelector('[data-score]');
 const boards=[["A","A","B","C","A","A","B","D","B","C","C","D","B","C","D","D"],["A","B","B","C","A","C","B","D","A","A","C","D","B","C","D","A"],["A","B","C","D","A","B","B","D","C","C","B","D","C","A","A","D"]], names=["Gold","Rose","Jade","Violet"], symbols=["☀","◆","✧","☾"];
+
+/* A UTC-day remix of the existing solvable boards, not a new native level. */
+const baseBoards=boards.map(b=>b.slice());let dailyDate=null;
+const dailyButton=document.createElement('button');dailyButton.type='button';dailyButton.textContent='Start daily remix (resets puzzles)';
+dailyButton.setAttribute('aria-pressed','false');root.querySelector('[data-reset]').before(dailyButton);
+function remixBoards(day){
+ const order=((day%baseBoards.length)+baseBoards.length)%baseBoards.length;
+ const variant=((day%8)+8)%8;
+ return baseBoards.map((_,index)=>{
+   const source=baseBoards[(index+order)%baseBoards.length],target=Array(16);
+   source.forEach((value,i)=>{let r=Math.floor(i/4),c=i%4;if(variant>=4)c=3-c;for(let t=0;t<variant%4;t++){[r,c]=[c,3-r];}target[r*4+c]=value;});
+   return target;
+ });
+}
+function setDaily(date){
+ dailyDate=date;
+ boards.splice(0,boards.length,...(date?remixBoards(Math.floor(Date.parse(date+'T00:00:00Z')/86400000)):baseBoards.map(b=>b.slice())));
+ dailyButton.setAttribute('aria-pressed',String(!!dailyDate));
+ dailyButton.textContent=dailyDate?'Exit '+dailyDate+' remix (resets puzzles)':'Start daily remix (resets puzzles)';
+}
+function validDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const parsed=new Date(value+'T00:00:00Z');
+ return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
+}
+try{const requested=new URL(window.location.href).searchParams.get('demo-date');if(validDate(requested))setDaily(requested);}catch{}
+dailyButton.addEventListener('click',()=>{
+ setDaily(dailyDate?null:new Date().toISOString().slice(0,10));
+ root.querySelector('[data-reset]').click();
+ if(dailyDate)status.textContent='Daily remix '+dailyDate+' (UTC). Existing puzzles in a different arrangement. '+status.textContent;
+});
 function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
 let round=0, selected=[], done=false, hints=[], totalLit=0, longest=0, hintUses=0;
 const hintButton=root.querySelector('[data-hint]'),result=root.querySelector('[data-demo-result]');const recap=document.createElement('p');result.querySelector('h4').after(recap);
@@ -23,7 +54,29 @@ root.querySelector('[data-light]').addEventListener('click',()=>{if(selected.len
 cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(delta===undefined||done)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
 function findPath(board,prefix){if(prefix.length>=3)return prefix;const starts=prefix.length?[prefix]:board.map((_,i)=>[i]);for(const p of starts){const tail=p[p.length-1];for(let n=0;n<16;n++){if(p.includes(n)||!adjacent(tail,n)||board[tail]!==board[n])continue;const found=findPath(board,[...p,n]);if(found)return found;}}return null;}
 hintButton.addEventListener('click',()=>{if(done)return;if(selected.length>=3){hints=[];render('Your chain is ready. Choose Light chain.');return;}const b=boards[round],path=findPath(b,selected);if(!path){hints=[];render('This chain cannot reach three. Undo the last lantern, then ask for another hint.');return;}const n=path[selected.length];hintUses++;hints=[n];render('Hint: choose '+names[b[n].charCodeAt(0)-65]+' at row '+(Math.floor(n/4)+1)+', column '+(n%4+1)+'.');});
-render('Select a lantern to begin your chain.');
+
+/* Explicit, local challenge sharing. Never publish automatically. */
+{
+ const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
+ button.type='button';button.textContent="Share lantern challenge";button.className="demo-hint";
+ feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+ fallback.readOnly=true;fallback.rows=4;fallback.hidden=true;fallback.setAttribute('aria-label',"Lantern challenge text");
+ fallback.style.width='100%';fallback.style.boxSizing='border-box';
+ result.append(button,feedback,fallback);
+ let busy=false;
+ button.addEventListener('click',async()=>{
+   if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
+   try{
+     let text=(()=>'Glowfall browser puzzle: '+totalLit+' lanterns lit, longest chain '+longest+', '+hintUses+' hints. '+(dailyDate?'Daily remix '+dailyDate+' UTC. Open this link to try the same remix.':'Classic puzzles. Can you light a longer chain?'))();
+     const url=new URL(window.location.href);url.search='';if(dailyDate)url.searchParams.set('demo-date',dailyDate);url.hash="#mini-demo";text+='\n'+url.href;
+     if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
+     try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
+     catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
+   }catch{feedback.textContent='Sharing is unavailable. Please try again.';}
+   finally{busy=false;}
+ });
+}
+render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':'')+'Select a lantern to begin your chain.');
 })();
 /* Enhance existing image links only when native modal dialogs are available. */
 (() => {
