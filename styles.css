@@ -898,3 +898,9 @@ html.website-nav-measured{scroll-padding-top:var(--website-nav-offset)}
 
 /* Avoid unnecessary backdrop compositing on narrow screens while retaining contrast. */
 @media(max-width:900px){.site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#100b1b}.shot-viewer::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+
+/* Read the completed result before choosing a replay or native app. */
+.demo-next .demo-replay-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .85rem;margin:.5rem .35rem 0 0;border:1px solid #ffd36d;border-radius:8px;background:#271b37;color:#fff3e3;font:700 .88rem/1.35 system-ui;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.demo-next .demo-replay-button:focus-visible,.demo-next :is(h3,h4)[tabindex="-1"]:focus-visible{outline:3px solid #ffd36d;outline-offset:3px}
+@media(max-width:480px){.demo-next .demo-replay-button{width:100%;margin-right:0}}
