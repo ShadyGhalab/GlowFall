@@ -13,6 +13,8 @@
     <meta name="theme-color" content="#080510">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/mini-demo.css">
+    <script defer src="assets/mini-demo.js"></script>
   </head>
   <body>
     <header class="site-header" aria-label="Primary">
@@ -33,7 +35,7 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Lantern Spirits on iPhone and iPad</p>
+          <p class="eyebrow">Lantern Spirits on iPhone and iPad</p><p class="sky-kicker">Every chain lights the sky.</p>
           <h1 id="hero-title">Glowfall</h1>
           <p class="hero-lede">Draw glowing chains through a living sky, calm dangerous overloads, discover shrine spirits, and restore the Founder Shrine run by run.</p>
           <div class="hero-actions">
@@ -150,18 +152,31 @@
         </div>
       </section>
 
-      <section id="screens" class="section screens-section" aria-labelledby="screens-title">
-        <div class="section-heading compact">
-          <p class="eyebrow">Gameplay screenshots</p>
-          <h2 id="screens-title">Ten different runs. One glowing loop.</h2>
+      <section class="section web-demo" id="mini-demo" aria-labelledby="mini-demo-title">
+        <div class="web-demo-copy"><p class="web-demo-kicker">Try a mini game</p><h2 id="mini-demo-title">A little light in the sky</h2><p>Choose neighboring lanterns of the same color. Connect at least three, then light the chain. Complete three small lantern puzzles.</p><p class="web-demo-note">A simplified browser puzzle inspired by the app. No account, purchases or saved progress.</p></div>
+        <div class="web-demo-stage" data-game="chain">
+          <h3>Light a lantern chain</h3>
+          <div class="web-demo-progress"><span data-progress>Puzzle 1 / 3</span><strong data-score>0 / 3 solved</strong></div>
+          <div class="web-demo-board" role="group" aria-label="Lantern puzzle board"><button type="button" class="web-demo-tile" data-cell="0" aria-label="Tile 1" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="1" aria-label="Tile 2" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="2" aria-label="Tile 3" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="3" aria-label="Tile 4" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="4" aria-label="Tile 5" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="5" aria-label="Tile 6" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="6" aria-label="Tile 7" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="7" aria-label="Tile 8" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="8" aria-label="Tile 9" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="9" aria-label="Tile 10" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="10" aria-label="Tile 11" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="11" aria-label="Tile 12" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="12" aria-label="Tile 13" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="13" aria-label="Tile 14" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="14" aria-label="Tile 15" disabled><span aria-hidden="true">·</span></button><button type="button" class="web-demo-tile" data-cell="15" aria-label="Tile 16" disabled><span aria-hidden="true">·</span></button></div>
+          <p class="web-demo-status" role="status" aria-live="polite">Loading puzzle…</p>
+          <div class="web-demo-actions"><button type="button" data-light disabled>Light chain</button><button type="button" data-undo>Undo</button><button type="button" data-reset>Restart</button></div>
+          <noscript><p>Enable JavaScript to play this optional mini game.</p></noscript>
         </div>
-        <div class="screens-grid" aria-label="Glowfall screenshot gallery">
-          <img src="assets/screenshots/01_moon_first_chain.jpg" alt="Moon Garden first chain gameplay.">
-          <img src="assets/screenshots/04_aurora_pressure_rising.jpg" alt="Aurora sky pressure rising gameplay.">
-          <img src="assets/screenshots/05_starfall_overload.jpg" alt="Starfall sky overload gameplay.">
-          <img src="assets/screenshots/07_purple_objective_chase.jpg" alt="Purple objective chase gameplay.">
-          <img src="assets/screenshots/09_late_hard_near_clear.jpg" alt="Late hard near-clear gameplay.">
-          <img src="assets/screenshots/10_final_chain_finish.jpg" alt="Final chain finish gameplay.">
+      </section>
+
+      <section id="screens" class="section screens-section lantern-gallery-section" aria-labelledby="screens-title">
+        <div class="section-heading compact"><p class="eyebrow">The lantern atlas</p><h2 id="screens-title">Ten moments beneath a living sky.</h2><p>Follow the rhythm of Glowfall through ten existing gameplay captures. Open any image to see the full frame. Captures illustrate gameplay; current screens may vary.</p></div>
+        <div class="lantern-gallery" role="region" aria-label="Glowfall gameplay atlas" tabindex="0">
+          <figure><a href="assets/screenshots/01_moon_first_chain.jpg" aria-label="Open First chain screenshot"><img src="assets/screenshots/01_moon_first_chain.jpg" alt="Moon Garden: First chain gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">01</span><div><strong>Moon Garden</strong><small>First chain</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/02_ember_festival_combo.jpg" aria-label="Open Chain festival screenshot"><img src="assets/screenshots/02_ember_festival_combo.jpg" alt="Ember Festival: Chain festival gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">02</span><div><strong>Ember Festival</strong><small>Chain festival</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/03_mist_spirit_bonus.jpg" aria-label="Open Spirit bonus screenshot"><img src="assets/screenshots/03_mist_spirit_bonus.jpg" alt="Mist: Spirit bonus gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">03</span><div><strong>Mist</strong><small>Spirit bonus</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/04_aurora_pressure_rising.jpg" aria-label="Open Rising pressure screenshot"><img src="assets/screenshots/04_aurora_pressure_rising.jpg" alt="Aurora: Rising pressure gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">04</span><div><strong>Aurora</strong><small>Rising pressure</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/05_starfall_overload.jpg" aria-label="Open Sky overload screenshot"><img src="assets/screenshots/05_starfall_overload.jpg" alt="Starfall: Sky overload gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">05</span><div><strong>Starfall</strong><small>Sky overload</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/06_calm_recovery_combo.jpg" aria-label="Open Recovery combo screenshot"><img src="assets/screenshots/06_calm_recovery_combo.jpg" alt="Calm recovery: Recovery combo gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">06</span><div><strong>Calm recovery</strong><small>Recovery combo</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/07_purple_objective_chase.jpg" aria-label="Open Objective chase screenshot"><img src="assets/screenshots/07_purple_objective_chase.jpg" alt="Purple objective: Objective chase gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">07</span><div><strong>Purple objective</strong><small>Objective chase</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/08_prism_echo_combo.jpg" aria-label="Open Combo payoff screenshot"><img src="assets/screenshots/08_prism_echo_combo.jpg" alt="Prism &amp; Echo: Combo payoff gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">08</span><div><strong>Prism &amp; Echo</strong><small>Combo payoff</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/09_late_hard_near_clear.jpg" aria-label="Open Late-run challenge screenshot"><img src="assets/screenshots/09_late_hard_near_clear.jpg" alt="Near clear: Late-run challenge gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">09</span><div><strong>Near clear</strong><small>Late-run challenge</small></div></figcaption></figure>
+          <figure><a href="assets/screenshots/10_final_chain_finish.jpg" aria-label="Open Finish screenshot"><img src="assets/screenshots/10_final_chain_finish.jpg" alt="Final chain: Finish gameplay screenshot" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">10</span><div><strong>Final chain</strong><small>Finish</small></div></figcaption></figure>
         </div>
       </section>
 
