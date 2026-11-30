@@ -46,7 +46,7 @@ function render(message){
   score.textContent=round+' / '+boards.length+' solved'; status.textContent=message;
   root.querySelector('[data-light]').disabled=done||selected.length<3;root.querySelector('[data-undo]').disabled=done||selected.length===0;
 }
-function advance(){totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)root.querySelector('[data-reset]').focus();else cells[0].focus();}
+function advance(){totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(dailyDate?'remix':'classic',totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)root.querySelector('[data-reset]').focus();else cells[0].focus();}
 root.querySelector('[data-reset]').addEventListener('click',()=>{round=0;selected=[];hints=[];done=false;totalLit=longest=hintUses=0;render('Select a lantern to begin your chain.');cells[0].focus();});
 cells.forEach((cell,i)=>cell.addEventListener('click',()=>{if(done)return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=3?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
 root.querySelector('[data-undo]').addEventListener('click',()=>{if(selected.length){hints=[];selected.pop();render('Removed the last lantern.');}});
@@ -55,6 +55,94 @@ cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{const delta={Arr
 function findPath(board,prefix){if(prefix.length>=3)return prefix;const starts=prefix.length?[prefix]:board.map((_,i)=>[i]);for(const p of starts){const tail=p[p.length-1];for(let n=0;n<16;n++){if(p.includes(n)||!adjacent(tail,n)||board[tail]!==board[n])continue;const found=findPath(board,[...p,n]);if(found)return found;}}return null;}
 hintButton.addEventListener('click',()=>{if(done)return;if(selected.length>=3){hints=[];render('Your chain is ready. Choose Light chain.');return;}const b=boards[round],path=findPath(b,selected);if(!path){hints=[];render('This chain cannot reach three. Undo the last lantern, then ask for another hint.');return;}const n=path[selected.length];hintUses++;hints=[n];render('Hint: choose '+names[b[n].charCodeAt(0)-65]+' at row '+(Math.floor(n/4)+1)+', column '+(n%4+1)+'.');});
 
+
+/* Personal demo records. Fixed, anonymous numeric summaries only. */
+function makeDemoRecords(mount){
+ const rules={"classic":{"label":"Classic puzzle","single":"trail solved","plural":"trails solved","min":9,"max":48,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000},"remix":{"label":"Daily remix","single":"trail solved","plural":"trails solved","min":9,"max":48,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000}};
+ const storageKey="glowfall.web-demo.records.v1";
+ const persistent=true;
+ let records=Object.create(null), saving=false;
+ const panel=document.createElement('section'), heading=document.createElement('h3'), note=document.createElement('p'), summary=document.createElement('p'), feedback=document.createElement('p'), clear=document.createElement('button');
+ panel.className='demo-personal-records';panel.style.marginTop='1.25rem';panel.style.padding='1rem';panel.style.border='1px solid currentColor';panel.style.borderRadius='12px';
+ heading.textContent='Your browser milestones';heading.style.marginTop='0';
+ note.textContent=persistent?'Records stay in this page unless you choose to save them in this browser. No account, uploads or native rewards.':'Records are only kept in this open page. No browser storage or native rewards.';
+ summary.setAttribute('aria-live','polite');feedback.setAttribute('role','status');
+ clear.type='button';clear.textContent=persistent?'Clear records and turn off saving':'Clear page records';
+ const save=document.createElement('button');save.type='button';save.textContent='Save records on this device';
+ panel.append(heading,note,summary);
+ if(persistent)panel.append(save);
+ panel.append(clear,feedback);mount.append(panel);
+ const bounded=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+ function clean(value){
+  const next=Object.create(null);
+  if(!value||typeof value!=='object'||Array.isArray(value))return next;
+  for(const name of Object.keys(rules)){
+   const v=value[name], rule=rules[name];
+   if(Array.isArray(v)&&v.length===3&&bounded(v[0],1,1000000)&&bounded(v[1],rule.min,rule.max)&&bounded(v[2],0,rule.detailMax))next[name]=v.slice();
+  }
+  return next;
+ }
+ function load(){
+  try{
+   const raw=window.localStorage.getItem(storageKey);
+   if(!raw)return null;
+   const data=JSON.parse(raw);
+   return data?.version===1&&data.optIn===true?clean(data.records):null;
+  }catch{return null;}
+ }
+ function write(){
+  try{window.localStorage.setItem(storageKey,JSON.stringify({version:1,optIn:true,records}));return true;}catch{return false;}
+ }
+ function render(){
+  const entries=Object.keys(rules).filter(name=>records[name]);
+  summary.replaceChildren();
+  if(!entries.length){summary.textContent='Complete a challenge to see your progress here.';}
+  else{
+   for(const name of entries){
+    const rule=rules[name], [count,best,detail]=records[name], line=document.createElement('span');
+    line.style.display='block';
+    let text=rule.label+': '+count+' '+(count===1?rule.single:rule.plural);
+    if(rule.metric)text+=' · best '+best+rule.metric+(rule.detail?' ('+detail+rule.detail+')':'');
+    if(count>=10)text+=' · 10-completion milestone';else if(count>=3)text+=' · 3-completion milestone';
+    line.textContent=text;summary.append(line);
+   }
+  }
+  save.hidden=saving;clear.disabled=!entries.length&&!saving&&!persistent;
+  note.textContent=persistent?(saving?'Saving enabled: these anonymous records are stored in this browser until you clear them.':'Records stay in this page unless you choose to save them in this browser. No account, uploads or native rewards.'):'Records are only kept in this open page. No browser storage or native rewards.';
+ }
+ function record(name,best=0,detail=0){
+  if(!Object.hasOwn(rules,name))return;
+  const rule=rules[name];
+  if(!bounded(best,rule.min,rule.max)||!bounded(detail,0,rule.detailMax))return;
+  if(saving&&load()===null){saving=false;feedback.textContent='Saved records are no longer available. Continuing in this page only.';}
+  const old=records[name], improved=!old||(rule.direction==='min'?best<old[1]:best>old[1])||(best===old[1]&&detail<old[2]);
+  records[name]=[Math.min(1000000,(old?.[0]||0)+1),improved?best:old[1],improved?detail:old[2]];
+  if(saving&&!write()){saving=false;feedback.textContent='Could not save this result. It remains in this page; a previous saved copy may still exist.';}
+  else if(improved&&rule.metric)feedback.textContent=old?'New personal best for '+rule.label+'!':'First personal best for '+rule.label+'!';
+  else feedback.textContent='';
+  render();
+ }
+ if(persistent){
+  const loaded=load();if(loaded!==null){records=loaded;saving=true;}
+  save.addEventListener('click',()=>{saving=write();feedback.textContent=saving?'Saving enabled on this device.':'Browser storage is unavailable. Records stay in this page.';render();});
+  window.addEventListener('storage',event=>{
+   if(event.key!==storageKey&&event.key!==null)return;
+   if(!saving)return;
+   const loaded=load();
+   if(loaded===null){saving=false;records=Object.create(null);feedback.textContent='Saved records were cleared in another tab.';}
+   else records=loaded;
+   render();
+  });
+ }
+ clear.addEventListener('click',()=>{
+  let removed=true;
+  if(persistent){try{window.localStorage.removeItem(storageKey);}catch{removed=false;}}
+  saving=false;records=Object.create(null);feedback.textContent=removed?'Records cleared.':'Page records cleared; browser storage could not be cleared. Use your browser site-data settings.';render();
+ });
+ render();return {record};
+}
+
+const personalRecords=makeDemoRecords(root);
 /* Explicit, local challenge sharing. Never publish automatically. */
 {
  const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
