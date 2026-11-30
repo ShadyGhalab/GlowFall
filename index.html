@@ -17,12 +17,14 @@
     <script defer src="assets/mini-demo.js"></script>
   </head>
   <body>
+    <a class="ui-skip-link" href="#top">Skip to content</a>
     <header class="site-header" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Glowfall home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Glowfall</span>
       </a>
-      <nav>
+      <nav aria-label="Explore the game">
+        <a href="#mini-demo">Try it</a>
         <a href="#play">Play</a>
         <a href="#shrine">Shrine</a>
         <a href="#screens">Screens</a>
@@ -32,7 +34,7 @@
       <a class="nav-store" href="https://apps.apple.com/us/app/glowfall-lantern-spirits/id6771706543">App Store</a>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Lantern Spirits on iPhone and iPad</p><p class="sky-kicker">Every chain lights the sky.</p>
@@ -43,6 +45,7 @@
               <span>Download on the</span>
               <strong>App Store</strong>
             </a>
+            <a class="button secondary demo-hero-link" href="#mini-demo">Try a lantern chain</a>
             <a class="button secondary" href="#screens">View screenshots</a>
           </div>
         </div>
@@ -56,11 +59,11 @@
             <img src="assets/screenshots/08_prism_echo_combo.jpg" alt="Glowfall gameplay showing a prism echo combo.">
           </figure>
           <div class="run-chip chip-score">
-            <span>Run score</span>
+            <span>Example score</span>
             <strong>39,740</strong>
           </div>
           <div class="run-chip chip-chain">
-            <span>Active chain</span>
+            <span>Example chain</span>
             <strong>7 lanterns</strong>
           </div>
         </div>
