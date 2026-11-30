@@ -8,7 +8,8 @@ let round=0, selected=[], done=false, hints=[];
 const hintButton=root.querySelector('[data-hint]'),result=root.querySelector('[data-demo-result]');
 function render(message){
   const b=boards[Math.min(round,boards.length-1)];
-  cells.forEach((cell,i)=>{const k=b[i],n=k.charCodeAt(0)-65;cell.dataset.kind=k;cell.querySelector('span').textContent=symbols[n];cell.setAttribute('aria-label',names[n]+', row '+(Math.floor(i/4)+1)+', column '+(i%4+1));cell.setAttribute('aria-pressed',String(selected.includes(i)));cell.disabled=done;cell.dataset.hint=String(hints.includes(i));});
+  cells.forEach((cell,i)=>{const k=b[i],n=k.charCodeAt(0)-65;cell.dataset.kind=k;cell.querySelector('span').textContent=symbols[n];cell.setAttribute('aria-label',names[n]+', row '+(Math.floor(i/4)+1)+', column '+(i%4+1));cell.setAttribute('aria-pressed',String(selected.includes(i)));cell.disabled=done;cell.dataset.hint=String(hints.includes(i));const order=selected.indexOf(i);cell.dataset.order=order>=0?String(order+1):'';});
+  root.querySelector('[data-chain-meter]').textContent=(selected.length>=3?selected.length+' linked · ready':selected.length+' / 3 linked');root.dataset.chain=String(Math.min(3,selected.length));
   hintButton.disabled=done;result.hidden=!done;
   progress.textContent=done?'All puzzles complete':'Puzzle '+(round+1)+' / '+boards.length;
   score.textContent=round+' / '+boards.length+' solved'; status.textContent=message;
