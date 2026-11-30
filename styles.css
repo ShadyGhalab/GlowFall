@@ -880,3 +880,18 @@ main[id],main section[id]{scroll-margin-top:0}
 .download-related h3{grid-column:1/-1;font-size:1.15rem;margin:0}
 .download-related a{min-height:80px;padding:.85rem 1rem}
 @media(max-width:480px){.download-path-grid,.download-related{grid-template-columns:minmax(0,1fr)}.download-paths .download-path-card{min-height:88px}}
+
+
+/* Accessible navigation disclosure; unenhanced links remain visible. */
+.site-header .website-menu-toggle[hidden],.site-header #website-primary-links[hidden]{display:none!important}
+.site-header .website-menu-toggle{border:1px solid #ffd36d;background:#271b37;color:#fff3e3;border-radius:8px;min-height:44px;padding:.55rem .85rem;font:inherit;font-weight:800;cursor:pointer;text-align:left;justify-content:space-between;align-items:center}
+.site-header .website-menu-toggle::after{content:"+";font-size:1.15rem;font-weight:800;color:#ffd36d}
+.site-header .website-menu-toggle[aria-expanded=true]::after{content:"−"}
+.site-header .website-menu-toggle:focus-visible,.site-header #website-primary-links a:focus-visible{outline:3px solid #ffd36d;outline-offset:2px}
+html.website-nav-measured{scroll-padding-top:var(--website-nav-offset)}
+@media(max-width:1000px){
+ .site-header.website-menu-ready .website-menu-toggle:not([hidden]){display:flex;width:100%;min-width:0;grid-column:1/-1;grid-row:2;}
+ .site-header.website-menu-ready nav:not([hidden]){grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;align-items:stretch;width:100%;max-height:45vh;max-height:45dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:5px;margin:0}
+ .site-header.website-menu-ready nav a:not(.nav-cta){min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;align-items:center;padding:.5rem .65rem}
+}
+@media(max-width:360px){.site-header.website-menu-ready nav:not([hidden]){grid-template-columns:minmax(0,1fr)}}
