@@ -46,15 +46,22 @@ function render(message){
   score.textContent=round+' / '+boards.length+' solved'; status.textContent=message;
   root.querySelector('[data-light]').disabled=done||selected.length<3;root.querySelector('[data-undo]').disabled=done||selected.length===0;
 }
-function advance(){totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(dailyDate?'remix':'classic',totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)root.querySelector('[data-reset]').focus();else cells[0].focus();}
+function advance(){totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(dailyDate?'remix':'classic',totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
 root.querySelector('[data-reset]').addEventListener('click',()=>{round=0;selected=[];hints=[];done=false;totalLit=longest=hintUses=0;render('Select a lantern to begin your chain.');cells[0].focus();});
 cells.forEach((cell,i)=>cell.addEventListener('click',()=>{if(done)return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=3?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
-root.querySelector('[data-undo]').addEventListener('click',()=>{if(selected.length){hints=[];selected.pop();render('Removed the last lantern.');}});
+root.querySelector('[data-undo]').addEventListener('click',()=>{if(selected.length){hints=[];selected.pop();render('Removed the last lantern.');if(!selected.length&&document.activeElement===root.querySelector('[data-undo]'))cells[0].focus();}});
 root.querySelector('[data-light]').addEventListener('click',()=>{if(selected.length>=3&&!done)advance();});
-cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(delta===undefined||done)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
+cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{if(done||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(event.key==='Home'||event.key==='End'){event.preventDefault();cells[event.key==='Home'?0:15].focus();return;}if(delta===undefined)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
 function findPath(board,prefix){if(prefix.length>=3)return prefix;const starts=prefix.length?[prefix]:board.map((_,i)=>[i]);for(const p of starts){const tail=p[p.length-1];for(let n=0;n<16;n++){if(p.includes(n)||!adjacent(tail,n)||board[tail]!==board[n])continue;const found=findPath(board,[...p,n]);if(found)return found;}}return null;}
 hintButton.addEventListener('click',()=>{if(done)return;if(selected.length>=3){hints=[];render('Your chain is ready. Choose Light chain.');return;}const b=boards[round],path=findPath(b,selected);if(!path){hints=[];render('This chain cannot reach three. Undo the last lantern, then ask for another hint.');return;}const n=path[selected.length];hintUses++;hints=[n];render('Hint: choose '+names[b[n].charCodeAt(0)-65]+' at row '+(Math.floor(n/4)+1)+', column '+(n%4+1)+'.');});
 
+
+/* Keep the result and retry action in a natural keyboard reading order. */
+const resultHeading=result.querySelector('h4');
+resultHeading.tabIndex=-1;
+const replayButton=document.createElement('button');replayButton.type='button';replayButton.className='demo-replay-button';replayButton.textContent='Play again';
+replayButton.addEventListener('click',()=>root.querySelector('[data-reset]').click());
+result.append(replayButton);
 
 /* Personal demo records. Fixed, anonymous numeric summaries only. */
 function makeDemoRecords(mount){
