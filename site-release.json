@@ -11,7 +11,9 @@
     "/press/",
     "/privacy.html",
     "/beta/",
-    "/play/"
+    "/play/",
+    "/lantern-chain-strategy/",
+    "/de/lantern-chain-strategy/"
   ],
   "assets": [
     "/assets/festival-depth.css",
