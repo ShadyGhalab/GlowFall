@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://glowfall.app/</loc></url>
+  <url><loc>https://glowfall.app/guide/</loc></url>
+  <url><loc>https://glowfall.app/world/</loc></url>
+  <url><loc>https://glowfall.app/accessibility/</loc></url>
+  <url><loc>https://glowfall.app/updates/</loc></url>
+  <url><loc>https://glowfall.app/help/</loc></url>
+  <url><loc>https://glowfall.app/press/</loc></url>
   <url><loc>https://glowfall.app/privacy.html</loc></url>
   <url><loc>https://glowfall.app/beta/</loc></url>
+  <url><loc>https://glowfall.app/beta/ar/</loc></url>
+  <url><loc>https://glowfall.app/beta/de/</loc></url>
+  <url><loc>https://glowfall.app/beta/en/</loc></url>
+  <url><loc>https://glowfall.app/beta/es/</loc></url>
+  <url><loc>https://glowfall.app/beta/fr/</loc></url>
+  <url><loc>https://glowfall.app/beta/ja/</loc></url>
+  <url><loc>https://glowfall.app/beta/pt-BR/</loc></url>
+  <url><loc>https://glowfall.app/beta/zh-Hans/</loc></url>
 </urlset>
