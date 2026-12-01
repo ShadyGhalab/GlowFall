@@ -1,0 +1,12 @@
+{
+  "sourceRepository": "ShadyGhalab/Glowfall-iOS",
+  "nativeRuleBlobs": {
+    "Glowfall/GameTypes.swift": "ef37dec2dd7566a2442a2585dfe6bc5621d388a4",
+    "Glowfall/GlowfallFortune.swift": "b1c866316bf54a22c2f5617f69aedc1714a21742",
+    "Glowfall/GlowfallMechanics.swift": "964923d057505095fe8d61548a0e495395b9bb7f",
+    "Glowfall/GlowfallGameScene.swift": "bc3e63f996ea3d4f9528b0f79f43ade465c9bd72",
+    "Glowfall/PlayerProgress.swift": "56b54cc5a068b341a4781d624d3841b3a0859c",
+    "Glowfall/HowToPlayView.swift": "d4902a3df446713735ddce42c527cf8512cdf9c5"
+  },
+  "scope": "Reviewed source rules, no native release claim. Existing Android beta screenshots and development artwork reused."
+}

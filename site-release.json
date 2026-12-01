@@ -1,5 +1,5 @@
 {
-  "release": "festival-2026-12-01-r91",
+  "release": "festival-2026-12-01-r101",
   "homepageMarker": "A different night for every mood.",
   "routes": [
     "/",
@@ -15,7 +15,8 @@
     "/lantern-chain-strategy/",
     "/de/lantern-chain-strategy/",
     "/journey/",
-    "/shrine/"
+    "/shrine/",
+    "/festival/"
   ],
   "assets": [
     "/assets/festival-depth.css",
@@ -52,7 +53,9 @@
     "/assets/shrine-art/shrine_spirit_pond.webp",
     "/assets/shrine-art/shrine_festival_charm.webp",
     "/assets/shrine-art/shrine_star_orchard.webp",
-    "/assets/shrine-art/shrine_founders_halo.webp"
+    "/assets/shrine-art/shrine_founders_halo.webp",
+    "/assets/festival-handbook.css",
+    "/assets/festival-handbook.js"
   ],
   "notes": "Website release identifier, not a native app version or deployment receipt."
 }
