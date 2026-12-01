@@ -36,6 +36,19 @@ dailyButton.addEventListener('click',()=>{
 });
 function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
 let round=0, selected=[], done=false, hints=[], totalLit=0, longest=0, hintUses=0;
+let dragEnabled=false, activeDrag=null;
+/* BEGIN PURE DRAG PATH */
+function dragStep(board,path,index) {
+ if(!Array.isArray(board)||board.length!==16||!Array.isArray(path)||!Number.isInteger(index)||index<0||index>=16)return path;
+ if(!path.length)return [index];
+ const last=path[path.length-1];
+ if(index===last)return path;
+ if(path.length>1&&index===path[path.length-2])return path.slice(0,-1);
+ const near=Math.abs(Math.floor(last/4)-Math.floor(index/4))+Math.abs(last%4-index%4)===1;
+ if(!near||path.includes(index)||board[last]!==board[index])return path;
+ return [...path,index];
+}
+/* END PURE DRAG PATH */
 const hintButton=root.querySelector('[data-hint]'),result=root.querySelector('[data-demo-result]');const recap=document.createElement('p');result.querySelector('h4').after(recap);
 function render(message){
   const b=boards[Math.min(round,boards.length-1)];
@@ -46,15 +59,56 @@ function render(message){
   score.textContent=round+' / '+boards.length+' solved'; status.textContent=message;
   root.querySelector('[data-light]').disabled=done||selected.length<3;root.querySelector('[data-undo]').disabled=done||selected.length===0;
 }
-function advance(){totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(dailyDate?'remix':'classic',totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
-root.querySelector('[data-reset]').addEventListener('click',()=>{round=0;selected=[];hints=[];done=false;totalLit=longest=hintUses=0;render('Select a lantern to begin your chain.');cells[0].focus();});
-cells.forEach((cell,i)=>cell.addEventListener('click',()=>{if(done)return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=3?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
-root.querySelector('[data-undo]').addEventListener('click',()=>{if(selected.length){const wasFocused=document.activeElement===root.querySelector('[data-undo]');hints=[];selected.pop();render('Removed the last lantern.');if(!selected.length&&wasFocused)cells[0].focus();}});
-root.querySelector('[data-light]').addEventListener('click',()=>{if(selected.length>=3&&!done)advance();});
+function advance(){finishDrag(false);totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(dailyDate?'remix':'classic',totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
+root.querySelector('[data-reset]').addEventListener('click',()=>{finishDrag(false);round=0;selected=[];hints=[];done=false;totalLit=longest=hintUses=0;render('Select a lantern to begin your chain.');cells[0].focus();});
+cells.forEach((cell,i)=>cell.addEventListener('click',event=>{if(done||activeDrag||(dragEnabled&&event.detail>0))return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=3?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
+root.querySelector('[data-undo]').addEventListener('click',()=>{if(activeDrag)return;if(selected.length){const wasFocused=document.activeElement===root.querySelector('[data-undo]');hints=[];selected.pop();render('Removed the last lantern.');if(!selected.length&&wasFocused)cells[0].focus();}});
+root.querySelector('[data-light]').addEventListener('click',()=>{if(activeDrag)return;if(selected.length>=3&&!done)advance();});
 cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{if(done||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(event.key==='Home'||event.key==='End'){event.preventDefault();cells[event.key==='Home'?0:15].focus();return;}if(delta===undefined)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
 function findPath(board,prefix){if(prefix.length>=3)return prefix;const starts=prefix.length?[prefix]:board.map((_,i)=>[i]);for(const p of starts){const tail=p[p.length-1];for(let n=0;n<16;n++){if(p.includes(n)||!adjacent(tail,n)||board[tail]!==board[n])continue;const found=findPath(board,[...p,n]);if(found)return found;}}return null;}
-hintButton.addEventListener('click',()=>{if(done)return;if(selected.length>=3){hints=[];render('Your chain is ready. Choose Light chain.');return;}const b=boards[round],path=findPath(b,selected);if(!path){hints=[];render('This chain cannot reach three. Undo the last lantern, then ask for another hint.');return;}const n=path[selected.length];hintUses++;hints=[n];render('Hint: choose '+names[b[n].charCodeAt(0)-65]+' at row '+(Math.floor(n/4)+1)+', column '+(n%4+1)+'.');});
+hintButton.addEventListener('click',()=>{if(done||activeDrag)return;if(selected.length>=3){hints=[];render('Your chain is ready. Choose Light chain.');return;}const b=boards[round],path=findPath(b,selected);if(!path){hints=[];render('This chain cannot reach three. Undo the last lantern, then ask for another hint.');return;}const n=path[selected.length];hintUses++;hints=[n];render('Hint: choose '+names[b[n].charCodeAt(0)-65]+' at row '+(Math.floor(n/4)+1)+', column '+(n%4+1)+'.');});
 
+
+/* Opt-in pointer drawing. Tap and keyboard mode remain the default. */
+const dragBoard=root.querySelector('.web-demo-board');
+function finishDrag(restore){
+ const current=activeDrag;if(!current)return;
+ activeDrag=null;
+ try{if(dragBoard?.hasPointerCapture(current.id))dragBoard.releasePointerCapture(current.id);}catch{}
+ if(restore&&current.round===round&&!done){selected=current.before;hints=current.hints;render('Drawing canceled. Your earlier selection is restored.');}
+}
+if(dragBoard&&typeof window.PointerEvent==='function'&&typeof dragBoard.setPointerCapture==='function'){
+ const controls=document.createElement('div'),toggle=document.createElement('button'),help=document.createElement('p');
+ controls.className='demo-draw-controls';toggle.type='button';toggle.textContent='Draw with finger or mouse';toggle.setAttribute('aria-pressed','false');
+ help.id='demo-draw-help';help.textContent='Optional drawing mode. Drag across neighboring matching lanterns, then choose Light chain. Tap mode and keyboard controls remain available; turn drawing off to scroll over the board.';
+ toggle.setAttribute('aria-describedby',help.id);controls.append(toggle,help);dragBoard.before(controls);
+ toggle.addEventListener('click',()=>{finishDrag(true);dragEnabled=!dragEnabled;toggle.setAttribute('aria-pressed',String(dragEnabled));dragBoard.dataset.drawMode=String(dragEnabled);toggle.textContent=dragEnabled?'Drawing mode on — switch to taps':'Draw with finger or mouse';status.textContent=dragEnabled?'Drawing mode on. Start on a lantern and drag to its matching neighbors.':'Tap mode on. Choose matching neighboring lanterns.';});
+ function indexAt(x,y){const el=document.elementFromPoint(x,y)?.closest('[data-cell]');if(!el||!dragBoard.contains(el))return -1;return cells.indexOf(el);}
+ dragBoard.addEventListener('pointerdown',event=>{
+  if(!dragEnabled||done||activeDrag||!event.isPrimary||event.button!==0)return;
+  const i=indexAt(event.clientX,event.clientY);if(i<0)return;
+  try{dragBoard.setPointerCapture(event.pointerId);}catch{return;}
+  event.preventDefault();
+  activeDrag={id:event.pointerId,round,before:selected.slice(),hints:hints.slice(),lastHit:i};
+  // Every gesture starts a new path; cancellation restores the previous one.
+  selected=[i];hints=[];cells[i].focus({preventScroll:true});render('Drawing started. Move through matching neighbors.');
+ });
+ dragBoard.addEventListener('pointermove',event=>{
+  if(!activeDrag||activeDrag.id!==event.pointerId||activeDrag.round!==round||done)return;
+  const i=indexAt(event.clientX,event.clientY);
+  if(i<0){activeDrag.lastHit=-1;return;}
+  if(i===activeDrag.lastHit)return;activeDrag.lastHit=i;
+  const next=dragStep(boards[round],selected,i);if(next===selected)return;
+  selected=next;render(selected.length>=3?'Chain ready. Keep drawing or release, then Light chain.':selected.length+' linked. Keep drawing.');
+ });
+ dragBoard.addEventListener('pointerup',event=>{
+  if(!activeDrag||activeDrag.id!==event.pointerId)return;
+  finishDrag(false);render(selected.length>=3?'Chain ready! Choose Light chain.':'Draw at least three matching lanterns, or continue with the keyboard.');
+ });
+ dragBoard.addEventListener('pointercancel',event=>{if(activeDrag?.id===event.pointerId)finishDrag(true);});
+ dragBoard.addEventListener('lostpointercapture',event=>{if(activeDrag?.id===event.pointerId)finishDrag(true);});
+ window.addEventListener('blur',()=>finishDrag(true));
+}
 
 /* Keep the result and retry action in a natural keyboard reading order. */
 const resultHeading=result.querySelector('h4');

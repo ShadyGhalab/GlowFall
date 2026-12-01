@@ -1,0 +1,21 @@
+{
+  "release": "festival-2026-12-01-r21",
+  "homepageMarker": "A different night for every mood.",
+  "routes": [
+    "/",
+    "/guide/",
+    "/world/",
+    "/accessibility/",
+    "/updates/",
+    "/help/",
+    "/press/",
+    "/privacy.html",
+    "/beta/"
+  ],
+  "assets": [
+    "/assets/festival-depth.css",
+    "/assets/mini-demo.js",
+    "/assets/ios/shrine-comet-vane.png"
+  ],
+  "notes": "Website release identifier, not a native app version or deployment receipt."
+}
