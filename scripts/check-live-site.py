@@ -14,7 +14,7 @@ MARKERS = {
     "/lantern-chain-strategy/": ["Lantern chain puzzle strategy", "Find a connected path"],
     "/de/lantern-chain-strategy/": ["Strategie für Laternen-Kettenrätsel", "Einen verbundenen Pfad finden"],
     "/guide/": ["Your first chain", "Power lanterns and helpers"],
-    "/world/": ["Night Shrine", "Founder Shrine", "Inside the native artwork"],
+    "/world/": ["Night Shrine", "Founder Shrine", "Inside the native artwork", "Shrine artwork collection"],
     "/accessibility/": ["Accessibility work in development"],
     "/updates/": ["Published release highlights"],
     "/help/": ["Frequently asked questions"],
