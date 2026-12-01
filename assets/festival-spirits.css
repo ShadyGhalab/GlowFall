@@ -1,0 +1,27 @@
+/* Original companion portraits; no fabricated screenshots or third-party assets. */
+.spirit-collection,.festival-spirit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.spirit-gold{--spirit-light:#ffbf6a;--spirit-glow:#a7652855}.spirit-moon{--spirit-light:#cfdbff;--spirit-glow:#536fa255}.spirit-rose{--spirit-light:#ffc4d8;--spirit-glow:#b45e8655}.spirit-jade{--spirit-light:#ccecb0;--spirit-glow:#56845055}.spirit-blue{--spirit-light:#b5d8ff;--spirit-glow:#4f79ad55}.spirit-ember{--spirit-light:#ffdf91;--spirit-glow:#c0712855}
+.spirit-card,.festival-spirit-card{min-width:0;border:1px solid var(--spirit-light,#ffcf80);border-color:color-mix(in srgb,var(--spirit-light,#ffcf80) 45%,transparent);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,var(--spirit-glow,#62405a55),#211a33 65%);box-shadow:0 12px 30px #0003}
+.spirit-portrait{display:grid;justify-items:stretch;margin:0;padding:0;border:0;border-radius:0;background:transparent;gap:0}
+.spirit-portrait a{display:grid;place-items:center;min-height:44px;aspect-ratio:1/1;padding:1rem}
+.spirit-portrait img{width:100%;height:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 10px 15px #0007)}
+.spirit-portrait figcaption{padding:0 .9rem .65rem;color:#ddd0e1;font-size:.75rem}
+.spirit-description{padding:1rem;border-top:1px solid #ffffff20}.spirit-description h3{margin:0 0 .45rem;font-size:1.35rem;line-height:1.2;color:#fff4db}
+.spirit-description p{margin:0 0 .8rem;font-size:.92rem;line-height:1.55;color:#e4d7e9}
+.spirit-description .spirit-role{font-size:.77rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--spirit-light);margin:0 0 .3rem}
+.spirit-discovery strong{color:var(--spirit-light)}.spirit-bond{padding:.1rem .7rem;border:1px solid #ffffff22;border-radius:12px;background:#17122688;margin:0}
+.spirit-bond summary{display:list-item;cursor:pointer;min-height:44px;padding:.65rem 0;font-weight:750;color:#ffdfab;line-height:1.4}
+.spirit-bond dl{display:grid;gap:.45rem;margin:.5rem 0 .8rem}.spirit-bond dl>div{display:grid;grid-template-columns:4.3rem minmax(0,1fr);gap:.45rem;border-bottom:1px solid #ffffff16;padding:0 0 .4rem}.spirit-bond dt,.spirit-bond dd{margin:0;font-size:.8rem;overflow-wrap:anywhere}.spirit-bond dt{color:#ffdfab;font-weight:700}.spirit-bond dd{color:#e4d7e9}.spirit-bond p{font-size:.76rem;line-height:1.5}
+.festival-spirit-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem;text-decoration:none;color:#fff4db!important;min-height:44px}
+.festival-spirit-card img{width:min(100%,240px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 16px #0007)}
+.festival-spirit-name{font-family:Georgia,serif;font-size:clamp(1.25rem,2.1vw,1.65rem);font-weight:750;line-height:1.2;margin:.5rem 0 .3rem}
+.festival-spirit-role{font-size:.83rem;color:var(--spirit-light);line-height:1.4}
+.festival-spirit-go{font-size:.83rem;color:#ffcf80;margin-top:.85rem;line-height:1.4}
+.spirit-card:target{outline:3px solid #ffcf80;outline-offset:3px;scroll-margin-top:1rem}
+.festival-spirit-card:hover,.festival-spirit-card:focus-visible{border-color:#ffcf80}.festival-spirit-card:focus-visible,.spirit-portrait a:focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+.night-modifier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.1rem 0}
+.night-modifier{display:grid;align-content:start;gap:.55rem}.night-modifier h3{margin:0}.night-modifier .night-tip{padding:.65rem;border-radius:10px;background:#17122680;color:#ffe5bd;font-size:.87rem}
+.night-modifier-0{background:radial-gradient(ellipse at top,#34465e,#211a33)}.night-modifier-1{background:radial-gradient(ellipse at top,#684830,#211a33)}.night-modifier-2{background:radial-gradient(ellipse at top,#304d42,#211a33)}.night-modifier-3{background:radial-gradient(ellipse at top,#4c426d,#211a33)}
+@media(max-width:850px){.spirit-collection,.festival-spirit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.spirit-collection,.festival-spirit-grid,.night-modifier-grid{grid-template-columns:minmax(0,1fr)}.festival-spirit-card img{width:min(100%,210px)}.spirit-portrait img{max-height:250px}}
+@media(prefers-reduced-motion:reduce){.spirit-card,.festival-spirit-card{transition:none!important}}
