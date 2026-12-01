@@ -1,0 +1,37 @@
+{
+  "sourceRepository": "ShadyGhalab/Glowfall-iOS",
+  "platform": "Android development artwork",
+  "artwork": [
+    {
+      "name": "Ember Gate",
+      "source": "android/app/src/main/res/drawable-nodpi/shrine_ember_gate.webp",
+      "website": "/assets/shrine-art/shrine_ember_gate.webp",
+      "gitBlobSha": "15d982110fa2dea0220ee399823d834d3b6a4cdd",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "name": "Mist Bridge",
+      "source": "android/app/src/main/res/drawable-nodpi/shrine_mist_bridge.webp",
+      "website": "/assets/shrine-art/shrine_mist_bridge.webp",
+      "gitBlobSha": "c816d91db51bf9f25a3120b31b4da9a3443c0ca9",
+      "width": 1024,
+      "height": 427
+    },
+    {
+      "name": "Moon Bell",
+      "source": "android/app/src/main/res/drawable-nodpi/shrine_moon_bell.webp",
+      "website": "/assets/shrine-art/shrine_moon_bell.webp",
+      "gitBlobSha": "11704ea3d4c7d10fbcc17014e6d4b4c75d145d09",
+      "width": 1024,
+      "height": 1536
+    }
+  ],
+  "nativeRuleBlobs": {
+    "Glowfall/GameTypes.swift": "ef37dec2dd7566a2442a2585dfe6bc5621d388a4",
+    "Glowfall/GlowfallMechanics.swift": "964923d057505095fe8d61548a0e495395b9bb7f",
+    "Glowfall/GlowfallLevelDefinition.swift": "ab7b6ace2fcd6481777599756c7423da30a4d0f3",
+    "Glowfall/GlowfallDifficulty.swift": "88a2f5fdc48d6585d967d310ff2ad9a3d1070ae9",
+    "Glowfall/GlowfallMapScenery.swift": "66784640a673c953bcea02bdfe06b615b48ff9de"
+  }
+}

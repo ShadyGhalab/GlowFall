@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKERS = {
+    "/journey/": ["Follow the lantern trail.", "Level explorer", "Chain score workshop", "When mechanics enter the journey"],
     "/": ["Your festival field guide.", "A little magic by your side.", "Enter the shrine atelier"],
     "/play/": ["Play a little festival magic.", "Choose one practice board.", "Start a browser puzzle"],
     "/lantern-chain-strategy/": ["Lantern chain puzzle strategy", "Find a connected path"],
@@ -92,9 +93,9 @@ def main():
             elif route in MARKERS:
                 html = body.decode("utf-8")
                 missing = [marker for marker in MARKERS[route] if marker not in html]
-                if route in ("/", "/play/", "/world/") and f'name="glowfall-site-release" content="{release}"' not in html:
+                if route in ("/", "/play/", "/world/", "/journey/") and f'name="glowfall-site-release" content="{release}"' not in html:
                     missing.append("page release identifier")
-                if route in ("/", "/play/", "/world/") and f"Website release: {release}" not in html:
+                if route in ("/", "/play/", "/world/", "/journey/") and f"Website release: {release}" not in html:
                     missing.append("visible website release identifier")
                 if missing:
                     raise ValueError("missing expected page markers: " + ", ".join(missing))

@@ -46,3 +46,7 @@ See [rounds 52–61](docs/festival-rounds-52-61.md) for verified original spirit
 ## Festival follow-up (rounds 62–71)
 
 See [rounds 62–71](docs/festival-rounds-62-71.md) for the shrine atelier, accessible companion comparisons, gallery filters, direct browser-play shortcuts and updated release checks.
+
+## Festival follow-up (rounds 72–81)
+
+See [rounds 72–81](docs/festival-rounds-72-81.md) for the journey atlas, source-defined level explorer, illustrated regional guide, scoring workshop and difficulty reference. No new workflows.
