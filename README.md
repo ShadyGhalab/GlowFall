@@ -54,3 +54,15 @@ See [rounds 72–81](docs/festival-rounds-72-81.md) for the journey atlas, sourc
 ## Festival follow-up (rounds 82–91)
 
 See [rounds 82–91](docs/festival-rounds-82-91.md) for the complete shrine catalog, original artwork, restoration budget planner, cosmetic slot preview and companion bond tool. No new workflows.
+
+## Festival follow-up (rounds 92–101)
+
+See [rounds 92–101](docs/festival-rounds-92-101.md) for the festival handbook, daily and streak previews, booster reference, power-lantern thresholds, Sky Bell development lab and untimed practice. No new workflows.
+
+## Festival follow-up (rounds 102–111)
+
+See [rounds 102–111](docs/festival-rounds-102-111.md) for Expert Trail, six additional practice puzzles, independent opt-in records, UTC remix replay, hint focus and browser regression coverage. No new workflows.
+
+## Festival follow-up (rounds 112–121)
+
+See [rounds 112–121](docs/festival-rounds-112-121.md) for compact play, visual board controls, quick practice, library filtering, practice-only path analysis, keyboard navigation and per-board statistics. No new workflows.
