@@ -30,7 +30,7 @@
     };
     if(select&&link){
       const update=()=>{
-        const result=Object.hasOwn(roles,select.value)?roles[select.value]:roles.power;
+        const result=Object.prototype.hasOwnProperty.call(roles,select.value)?roles[select.value]:roles.power;
         link.href='#'+result[0];
         link.textContent=result[1];
       };
