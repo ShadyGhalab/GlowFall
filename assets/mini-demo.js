@@ -23,6 +23,21 @@ function solve(board,prefix,target){
  for(let i=0;i<16;i++){const found=visit([i]);if(found)return found;}
  return null;
 }
+function possibleChoices(board,prefix,target){
+ if(!Array.isArray(board)||board.length!==16||!Array.isArray(prefix)||!Number.isInteger(target)||target<3||target>16)return [];
+ const near=(a,b)=>Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1;
+ if(prefix.some((n,i)=>!Number.isInteger(n)||n<0||n>=16||prefix.indexOf(n)!==i||(i>0&&(!near(prefix[i-1],n)||board[prefix[i-1]]!==board[n]))))return [];
+ const last=prefix[prefix.length-1];
+ const candidates=board.map((_,i)=>i).filter(i=>!prefix.includes(i)&&(!prefix.length||(near(last,i)&&board[i]===board[last])));
+ return candidates.filter(i=>prefix.length>=target||solve(board,[...prefix,i],target)!==null);
+}
+function maximumChain(board){
+ if(!Array.isArray(board)||board.length!==16)return 0;
+ const counts=new Map();
+ for(const kind of board)counts.set(kind,(counts.get(kind)||0)+1);
+ for(let n=Math.max(...counts.values());n>=3;n--)if(solve(board,[],n))return n;
+ return board.some((kind,i)=>board.some((other,j)=>i!==j&&kind===other&&Math.abs(Math.floor(i/4)-Math.floor(j/4))+Math.abs(i%4-j%4)===1))?2:1;
+}
 /* END FESTIVAL TRAIL */
 const dailyButton=document.createElement('button');dailyButton.type='button';dailyButton.textContent='Start daily remix (resets puzzles)';
 dailyButton.setAttribute('aria-pressed','false');root.querySelector('[data-reset]').before(dailyButton);
@@ -61,7 +76,7 @@ dailyButton.addEventListener('click',()=>{
 trailButton.addEventListener('click',()=>{setMode(mode==='trail'?'classic':'trail');root.querySelector('[data-reset]').click();status.textContent=mode==='trail'?'Festival trail: six puzzles with rising chain targets. '+status.textContent:status.textContent;});
 function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
 let round=0, selected=[], done=false, hints=[], totalLit=0, longest=0, hintUses=0,roundResults=[];
-let dragEnabled=false, activeDrag=null;
+let dragEnabled=false, activeDrag=null, showChoices=false;
 /* BEGIN PURE DRAG PATH */
 function dragStep(board,path,index) {
  if(!Array.isArray(board)||board.length!==16||!Array.isArray(path)||!Number.isInteger(index)||index<0||index>=16)return path;
@@ -75,22 +90,37 @@ function dragStep(board,path,index) {
 }
 /* END PURE DRAG PATH */
 const hintButton=root.querySelector('[data-hint]'),result=root.querySelector('[data-demo-result]');const recap=document.createElement('p'),roundRecap=document.createElement('ol');roundRecap.className='demo-round-recap';roundRecap.setAttribute('aria-label','Puzzle results');result.querySelector('h4').after(recap,roundRecap);
+/* Explicit practice helpers; no automatic moves or stored preferences. */
+const practiceTools=document.createElement('div'),choicesButton=document.createElement('button'),clearButton=document.createElement('button'),choicesStatus=document.createElement('p');
+practiceTools.className='demo-practice-tools';choicesButton.type='button';choicesButton.textContent='Show playable choices';choicesButton.setAttribute('aria-pressed','false');
+clearButton.type='button';clearButton.textContent='Clear chain';clearButton.disabled=true;
+choicesStatus.className='demo-choices-status';choicesStatus.id='demo-choices-status';choicesStatus.textContent='Optional guidance highlights choices that can reach the current chain target.';
+choicesButton.setAttribute('aria-describedby',choicesStatus.id);practiceTools.append(choicesButton,clearButton,choicesStatus);
+root.querySelector('.web-demo-board').before(practiceTools);
+const modePanel=document.createElement('div'),modeLabel=document.createElement('p'),modeButtons=document.createElement('div');
+modePanel.className='demo-mode-panel';modeLabel.className='demo-mode-label';modeButtons.className='demo-mode-buttons';
+modePanel.setAttribute('role','group');modePanel.setAttribute('aria-label','Puzzle modes');modePanel.append(modeLabel,modeButtons);
+const actions=root.querySelector('.web-demo-actions');actions.before(modePanel);modeButtons.append(dailyButton,trailButton);
+choicesButton.addEventListener('click',()=>{if(activeDrag)return;showChoices=!showChoices;choicesButton.setAttribute('aria-pressed',String(showChoices));choicesButton.textContent=showChoices?'Hide playable choices':'Show playable choices';render(showChoices?'Playable choice guidance on.':'Playable choice guidance off.');});
+function clearSelection(){if(done||activeDrag||!selected.length)return;selected=[];hints=[];render('Chain cleared. Choose a new starting lantern.');}
+clearButton.addEventListener('click',()=>{clearSelection();if(!done)cells[0].focus();});
+
 function render(message){
-  const b=boards[Math.min(round,boards.length-1)],goal=requiredLength();
-  cells.forEach((cell,i)=>{const k=b[i],n=k.charCodeAt(0)-65;cell.dataset.kind=k;cell.querySelector('span').textContent=symbols[n];cell.setAttribute('aria-label',names[n]+', row '+(Math.floor(i/4)+1)+', column '+(i%4+1)+(selected.includes(i)?', link '+(selected.indexOf(i)+1)+' of '+selected.length:''));cell.setAttribute('aria-pressed',String(selected.includes(i)));cell.disabled=done;cell.dataset.hint=String(hints.includes(i));const order=selected.indexOf(i);cell.dataset.order=order>=0?String(order+1):'';});
+  const b=boards[Math.min(round,boards.length-1)],goal=requiredLength(),available=showChoices&&!done?possibleChoices(b,selected,goal):[];
+  cells.forEach((cell,i)=>{const k=b[i],n=k.charCodeAt(0)-65;cell.dataset.kind=k;cell.querySelector('span').textContent=symbols[n];cell.setAttribute('aria-label',names[n]+', row '+(Math.floor(i/4)+1)+', column '+(i%4+1)+(selected.includes(i)?', link '+(selected.indexOf(i)+1)+' of '+selected.length:''));cell.setAttribute('aria-pressed',String(selected.includes(i)));cell.dataset.possible=String(available.includes(i));if(available.includes(i))cell.setAttribute('aria-label',cell.getAttribute('aria-label')+', playable choice');cell.disabled=done;cell.dataset.hint=String(hints.includes(i));const order=selected.indexOf(i);cell.dataset.order=order>=0?String(order+1):'';});
   root.querySelector('[data-chain-meter]').textContent=(selected.length>=goal?selected.length+' linked · ready':selected.length+' / '+goal+' linked');root.dataset.chain=String(Math.min(3,Math.floor(3*selected.length/goal)));
-  hintButton.disabled=done;result.hidden=!done;if(done){recap.textContent='You lit '+totalLit+' lanterns across '+boards.length+' puzzles. Longest chain: '+longest+'. Hints used: '+hintUses+'. Replay and try longer chains.';roundRecap.replaceChildren();roundResults.forEach((value,i)=>{const li=document.createElement('li');li.textContent='Puzzle '+(i+1)+': '+value.length+' lanterns · target '+value.target;roundRecap.append(li);});}
+  hintButton.disabled=done;result.hidden=!done;choicesButton.disabled=done;clearButton.disabled=done||!selected.length;choicesStatus.textContent=done?'Run complete.':!showChoices?'Optional guidance highlights choices that can reach the current chain target.':available.length?available.length+' playable '+(available.length===1?'choice':'choices')+' highlighted.':selected.length>=goal?'Your chain meets the target. Light it when ready.':'No target-reaching choice from this path. Undo or clear the chain to try again.';modeLabel.textContent=(mode==='trail'?'Festival trail':mode==='remix'?'Daily remix · '+dailyDate:'Classic puzzles')+' · '+boards.length+' boards';if(done){const best=roundResults.reduce((sum,value)=>sum+value.possible,0);recap.textContent='You lit '+totalLit+' of '+best+' possible lanterns across '+boards.length+' puzzles. Longest chain: '+longest+'. Hints used: '+hintUses+'. '+(totalLit===best?'You found the longest chain on every board!':'Replay and try a different path.');roundRecap.replaceChildren();roundResults.forEach((value,i)=>{const li=document.createElement('li');li.textContent='Puzzle '+(i+1)+': '+value.length+' / '+value.possible+' possible · target '+value.target;roundRecap.append(li);});}
   progress.textContent=done?'All puzzles complete':(mode==='trail'?'Festival trail · ':'')+'Puzzle '+(round+1)+' / '+boards.length;
   score.textContent=round+' / '+boards.length+' solved'; status.textContent=message;
   root.querySelector('[data-light]').disabled=done||selected.length<goal;root.querySelector('[data-undo]').disabled=done||selected.length===0;
   updatePathOverlay();
 }
-function advance(){finishDrag(false);roundResults.push({length:selected.length,target:requiredLength()});totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(mode,totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
+function advance(){finishDrag(false);roundResults.push({length:selected.length,target:requiredLength(),possible:maximumChain(boards[round])});totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done)personalRecords.record(mode,totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
 root.querySelector('[data-reset]').addEventListener('click',()=>{finishDrag(false);round=0;selected=[];hints=[];done=false;roundResults=[];totalLit=longest=hintUses=0;render('Select a lantern to begin your chain. Target: '+requiredLength()+' matching lanterns.');cells[0].focus();});
-cells.forEach((cell,i)=>cell.addEventListener('click',event=>{if(done||activeDrag||(dragEnabled&&event.detail>0))return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=requiredLength()?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
+cells.forEach((cell,i)=>cell.addEventListener('click',event=>{if(done||activeDrag||(dragEnabled&&event.detail>0))return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last||(selected.length>1&&i===selected[selected.length-2])){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=requiredLength()?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
 root.querySelector('[data-undo]').addEventListener('click',()=>{if(activeDrag)return;if(selected.length){const wasFocused=document.activeElement===root.querySelector('[data-undo]');hints=[];selected.pop();render('Removed the last lantern.');if(!selected.length&&wasFocused)cells[0].focus();}});
 root.querySelector('[data-light]').addEventListener('click',()=>{if(activeDrag)return;if(selected.length>=requiredLength()&&!done)advance();});
-cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{if(done||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(event.key==='Home'||event.key==='End'){event.preventDefault();cells[event.key==='Home'?0:15].focus();return;}if(delta===undefined)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
+cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{if(done||activeDrag||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;if(event.key==='Escape'){event.preventDefault();clearSelection();return;}if(event.key==='Backspace'){event.preventDefault();root.querySelector('[data-undo]').click();return;}const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(event.key==='Home'||event.key==='End'){event.preventDefault();cells[event.key==='Home'?0:15].focus();return;}if(delta===undefined)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
 function findPath(board,prefix){return solve(board,prefix,requiredLength());}
 hintButton.addEventListener('click',()=>{if(done||activeDrag)return;if(selected.length>=requiredLength()){hints=[];render('Your chain is ready. Choose Light chain.');return;}const b=boards[round],path=findPath(b,selected);if(!path){hints=[];render('This chain cannot reach the target. Undo the last lantern, then ask for another hint.');return;}const n=path[selected.length];hintUses++;hints=[n];render('Hint: choose '+names[b[n].charCodeAt(0)-65]+' at row '+(Math.floor(n/4)+1)+', column '+(n%4+1)+'.');});
 
