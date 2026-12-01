@@ -1,0 +1,18 @@
+/* Release 61: compact first-run controls and optional board/path inspection. */
+.web-demo-stage .demo-mode-panel{margin:.5rem 0 .85rem}
+.demo-board-inspector{border:1px solid #e6bf7c55;background:#20182e;border-radius:12px;padding:0 .8rem;margin:.5rem 0 .85rem;min-width:0}
+.demo-board-inspector summary{display:list-item;cursor:pointer;min-height:44px;padding:.65rem 0;font-weight:750;color:#ffdfab;line-height:1.45}
+.demo-board-inspector p,.demo-board-inspector li{font-size:.84rem;line-height:1.65;color:#e3d7e8;overflow-wrap:anywhere}
+.demo-board-inspector p{margin:0 0 .65rem}.demo-board-inspector ol{list-style:none;padding:0;margin:.45rem 0 .8rem}
+.demo-board-inspector li{padding:.35rem 0;border-bottom:1px solid #ffffff14}
+.demo-board-inspector summary:focus-visible{outline:3px solid #fff0bd;outline-offset:3px}
+.demo-path-diagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.65rem 0}
+.demo-path-diagram{min-width:0;display:grid;gap:.45rem;text-align:center}.demo-path-diagram>strong{font-size:.75rem;color:#ffe1ae;line-height:1.35}
+.demo-review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:180px;width:100%;margin:auto}
+.demo-review-grid>span{display:grid;place-items:center;position:relative;min-width:0;aspect-ratio:1;border:1px solid #fff3;border-radius:6px;color:#271a31;background:#ae8a55;opacity:.5;font-size:clamp(.65rem,2vw,.9rem)}
+.demo-review-grid>span[data-kind=B]{background:#cf83a8}.demo-review-grid>span[data-kind=C]{background:#88c9a8}.demo-review-grid>span[data-kind=D]{background:#a88bd6}
+.demo-review-grid>span[data-path-step]:not([data-path-step=""]){opacity:1;border:2px solid #ffedb4;box-shadow:0 0 6px #ffcf8055}
+.demo-review-grid small{position:absolute;top:-3px;right:-2px;display:grid;place-items:center;background:#ffedb4;color:#22142a;border-radius:50%;min-width:14px;height:14px;font:700 9px/1 system-ui}
+.site-release-link{font-size:.72rem!important;line-height:1.4;color:#d4c6df!important;overflow-wrap:anywhere;text-underline-offset:.2em}
+@media(max-width:420px){.demo-path-diagrams{gap:.4rem}.demo-review-grid{gap:3px}.demo-review-grid small{min-width:12px;height:12px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.demo-review-grid>span{transition:none!important}}
