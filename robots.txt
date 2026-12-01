@@ -1,3 +1,9 @@
+# Public product and support pages may be crawled.
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /.github/
+
 Sitemap: https://glowfall.app/sitemap.xml

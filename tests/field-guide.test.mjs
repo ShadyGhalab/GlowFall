@@ -28,7 +28,8 @@ test('new pages have unique IDs, canonical URLs, main landmarks and resolvable l
 test('homepage and sitemap link to all new pages',()=>{
   const html=read(''), sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
   for(const route of routes.slice(1)){assert.ok(html.includes('href="/'+route+'"'));assert.ok(sitemap.includes('<loc>https://glowfall.app/'+route+'</loc>'));}
-  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const schema=data['@graph'].find(node=>node['@type']==='MobileApplication');
   assert.equal(schema.name,'Glowfall: Match 3 Puzzle');
   assert.ok(schema.installUrl.endsWith('id6771706543'));
   assert.ok(!('aggregateRating' in schema));
