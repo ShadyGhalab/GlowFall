@@ -54,3 +54,7 @@ See [rounds 72–81](docs/festival-rounds-72-81.md) for the journey atlas, sourc
 ## Festival follow-up (rounds 82–91)
 
 See [rounds 82–91](docs/festival-rounds-82-91.md) for the complete shrine catalog, original artwork, restoration budget planner, cosmetic slot preview and companion bond tool. No new workflows.
+
+## Festival follow-up (rounds 92–101)
+
+See [rounds 92–101](docs/festival-rounds-92-101.md) for the festival handbook, daily and streak previews, booster reference, power-lantern thresholds, Sky Bell development lab and untimed practice. No new workflows.
