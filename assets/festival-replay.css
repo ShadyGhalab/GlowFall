@@ -19,3 +19,6 @@
 .practice-mini-board span[data-kind=B]{background:radial-gradient(ellipse,#ffc4cd,#a34b72)}.practice-mini-board span[data-kind=C]{background:radial-gradient(ellipse,#beffd7,#43866f)}.practice-mini-board span[data-kind=D]{background:radial-gradient(ellipse,#e0c3ff,#7759a9)}
 @media(max-width:850px){.festival-practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.festival-practice-grid{grid-template-columns:minmax(0,1fr)}.festival-practice-card .practice-mini-board{width:140px}.demo-round-recap{grid-template-columns:minmax(0,1fr)}}
+
+/* Native-source guide and verified artwork preview. */
+.festival-painted-preview{display:grid;gap:.45rem;margin-top:.85rem}.festival-painted-preview figure{margin:0;min-width:0;background:radial-gradient(ellipse at center,#60405255,#1a1328);border:1px solid #dcb98555;border-radius:12px;padding:.65rem}.festival-painted-preview img{display:block;width:100%;height:auto;max-height:80px;object-fit:contain}.festival-painted-preview figcaption{font-size:.72rem;color:#e3d7e8;margin:.35rem 0 0}.festival-play-modes .festival-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:550px){.festival-play-modes .festival-style-grid{grid-template-columns:minmax(0,1fr)}}

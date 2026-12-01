@@ -10,10 +10,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 MARKERS = {
     "/": ["Your festival field guide.", "A different night for every mood."],
-    "/play/": ["Play a little festival magic.", "Choose your challenge."],
+    "/play/": ["Play a little festival magic.", "Choose one practice board."],
     "/lantern-chain-strategy/": ["Lantern chain puzzle strategy", "Find a connected path"],
     "/de/lantern-chain-strategy/": ["Strategie für Laternen-Kettenrätsel", "Einen verbundenen Pfad finden"],
-    "/guide/": ["Your first chain", "Power lanterns and helpers"],
+    "/guide/": ["Your first chain", "Meet the bonus helpers", "Powers, obstacles and encounters"],
     "/world/": ["Night Shrine", "Founder Shrine", "Inside the native artwork", "Shrine artwork collection"],
     "/accessibility/": ["Accessibility work in development"],
     "/updates/": ["Published release highlights"],
