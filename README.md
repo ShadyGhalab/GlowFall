@@ -30,3 +30,7 @@ See [rounds 12–21](docs/festival-rounds-12-21.md) for native artwork provenanc
 ## Festival trail (rounds 22–31)
 
 The dedicated `/play/` route uses the same puzzle script as the landing page. Classic and daily remix remain available; the festival trail adds six fixed boards with increasing targets. Use `node --test tests/*.test.mjs` and the read-only release checker before shipping. See [rounds 22–31](docs/festival-rounds-22-31.md).
+
+## Festival follow-up (rounds 32–41)
+
+The practice controls and shrine artwork collection are documented in [rounds 32–41](docs/festival-rounds-32-41.md). The local iOS media importer supports `--device iphone`, `--device ipad` and `--device both`; the resulting `review.html` and manifest are for manual review, not automatic publication.
