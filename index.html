@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://glowfall.app/beta/store/feature.jpg">
   <meta name="twitter:image:alt" content="Illustrated golden spirit in a lantern-lit Japanese festival">
   <meta name="theme-color" content="#141023">
-  <meta name="glowfall-site-release" content="festival-2026-12-01-r101">
+  <meta name="glowfall-site-release" content="festival-2026-12-01-r111">
   <meta name="apple-itunes-app" content="app-id=6771706543">
   <link rel="canonical" href="https://glowfall.app/">
   <link rel="icon" href="assets/ios/app-icon.png" type="image/png">
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="assets/festival-home.css">
   <link rel="stylesheet" href="assets/festival-depth.css?v=r21">
   <link rel="stylesheet" href="assets/festival-trail.css?v=r31"><link rel="stylesheet" href="assets/festival-practice.css?v=r41"><link rel="stylesheet" href="assets/festival-replay.css?v=r51"><link rel="stylesheet" href="assets/festival-review.css?v=r61"><link rel="stylesheet" href="assets/festival-spirits.css?v=r61">
-  <script defer src="assets/mini-demo.js?v=r61"></script>
+  <script defer src="assets/mini-demo.js?v=r111"></script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -80,7 +80,7 @@
   ]
 }</script>
 <link rel="stylesheet" href="/assets/festival-atelier.css?v=r71">
-</head>
+<link rel="stylesheet" href="/assets/festival-expert.css?v=r111"></head>
 <body class="festival-home">
   <a class="ui-skip-link" href="#top">Skip to content</a>
   <header class="site-header" aria-label="Primary">
@@ -146,7 +146,7 @@
     <section class="festival-section festival-artifact" id="shrine-art" aria-labelledby="shrine-art-title"><figure><a href="assets/ios/shrine-comet-vane.png"><img src="assets/ios/shrine-comet-vane.png" width="1293" height="1217" loading="lazy" decoding="async" alt="Ornate bronze and gold shrine ornament with a crescent moon and a star"></a><figcaption>Comet Vane · artwork from the native iOS asset catalog</figcaption></figure><div><p class="eyebrow">From the native art collection</p><h2 id="shrine-art-title">Small details.<br>A world of character.</h2><p>The Comet Vane is one of the painted decorations in Glowfall's iOS shrine artwork. Its crescent and star sit on an ornate golden fixture. Individual decorations and requirements depend on the app version and progress.</p><div class="atelier-home-link"><a class="button secondary" href="/world/#atelier">Enter the shrine atelier</a><a href="/world/#shrines">Compare shrine looks</a></div><p class="festival-provenance"><a href="/world/#art-collection">Explore the painted shrine collection</a> · <a href="/world/#companion-compare">Compare companion bonds</a></p><div class="festival-painted-preview" aria-label="Original development artwork"><figure><a href="/world/#art-collection"><img src="assets/shrine-art/shrine_moon_garland.webp" width="1024" height="342" alt="Five warm lanterns on a braided rope" loading="lazy" decoding="async"></a><figcaption>Moon Garland · Android development artwork</figcaption></figure><figure><a href="/world/#art-collection"><img src="assets/shrine-art/shrine_aurora_veil.webp" width="1024" height="342" alt="Soft blue and lavender ribbons of aurora light" loading="lazy" decoding="async"></a><figcaption>Aurora Veil · Android development artwork</figcaption></figure></div><p class="festival-provenance">Original app artwork, shown on its own rather than as a gameplay screenshot.</p></div></section>
     <section class="festival-section festival-comfort" aria-labelledby="comfort-title"><div><p class="eyebrow">05 / Play your way</p><h2 id="comfort-title">Make each session yours.</h2><p>Choose an unlocked level, adjust music, sound and haptics in supported iOS versions, and explore the available accessibility settings. Use Game Center for supported score and achievement features.</p><p class="festival-provenance">Features depend on your installed version and device. For accessibility questions, contact <a href="mailto:support@glowfall.app">support@glowfall.app</a>.</p></div><div class="festival-comfort-card"><h3>Cozy or challenging?</h3><p>Try a short puzzle night, master tricky objectives, or return to an unlocked level for another attempt.</p><a class="button secondary" href="#mini-demo">Practice a chain</a></div></section>
       <section class="section web-demo" id="mini-demo" aria-labelledby="mini-demo-title">
-        <div class="web-demo-copy"><p class="web-demo-kicker">Try a mini game</p><h2 id="mini-demo-title">A little light in the sky</h2><p>Choose neighboring lanterns of the same color. Connect at least three, then light the chain. Play three classic puzzles, try a daily remix, or choose the six-puzzle festival trail with rising chain targets. You can also practice a single trail board.</p><p class="web-demo-note">A simplified browser puzzle inspired by the app. No account or purchases. Optional browser-local records are separate from native progress.</p><div class="festival-play-links"><a class="button secondary" href="/play/">Open the dedicated play page</a><a href="/play/?demo-mode=trail#mini-demo">Try the six-puzzle festival trail</a><a href="/play/#practice-library">Choose a single practice board</a></div></div>
+        <div class="web-demo-copy"><p class="web-demo-kicker">Try a mini game</p><h2 id="mini-demo-title">A little light in the sky</h2><p>Choose neighboring lanterns of the same color. Connect at least three, then light the chain. Play three classic puzzles, replay a daily remix by UTC date, or choose the six-puzzle Festival or Expert Trail. Practice any of twelve individual trail boards without recording a run.</p><p class="web-demo-note">A simplified browser puzzle inspired by the app. No account or purchases. Optional browser-local records are separate from native progress.</p><div class="festival-play-links"><a class="button secondary" href="/play/">Open the dedicated play page</a><a href="/play/?demo-mode=trail#mini-demo">Try the six-puzzle festival trail</a><a href="/play/?demo-mode=expert#mini-demo">Try the six-puzzle expert trail</a><a href="/play/#practice-library">Choose a single practice board</a></div></div>
         <div class="web-demo-stage" data-game="chain">
           <div class="lantern-workshop-head"><span>THE LANTERN WORKSHOP</span><h3>Light a lantern chain</h3><div class="chain-meter" aria-hidden="true"><i></i><i></i><i></i></div><p data-chain-meter>0 / 3 linked</p></div>
           <div class="web-demo-progress"><span data-progress>Puzzle 1 / 3</span><strong data-score>0 / 3 solved</strong></div>
@@ -206,7 +206,7 @@
       </section>
     </main>
 
-    <footer><a class="site-release-link" href="/site-release.json">Website release: festival-2026-12-01-r101</a>
+    <footer><a class="site-release-link" href="/site-release.json">Website release: festival-2026-12-01-r111</a>
       <span>Glowfall.app</span>
       <a href="/help/">Player support</a><a href="/accessibility/">Accessibility</a><a href="/press/">Press</a>
       <a href="privacy.html">Privacy Policy</a>

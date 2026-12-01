@@ -58,3 +58,7 @@ See [rounds 82–91](docs/festival-rounds-82-91.md) for the complete shrine cata
 ## Festival follow-up (rounds 92–101)
 
 See [rounds 92–101](docs/festival-rounds-92-101.md) for the festival handbook, daily and streak previews, booster reference, power-lantern thresholds, Sky Bell development lab and untimed practice. No new workflows.
+
+## Festival follow-up (rounds 102–111)
+
+See [rounds 102–111](docs/festival-rounds-102-111.md) for Expert Trail, six additional practice puzzles, independent opt-in records, UTC remix replay, hint focus and browser regression coverage. No new workflows.

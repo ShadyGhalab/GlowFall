@@ -1,0 +1,20 @@
+/* Expert trail and UTC remix controls use the existing browser puzzle. */
+.demo-remix-archive{margin:.75rem 0 0;padding:0 .7rem;border:1px solid #e6bf7c55;background:#20182e;border-radius:12px;min-width:0}
+.demo-remix-archive summary{cursor:pointer;min-height:44px;padding:.65rem 0;line-height:1.45;color:#ffdfab;font-weight:750;font-size:.86rem}
+.demo-remix-archive label{display:grid;gap:.45rem;color:#ffe1a7;font-weight:750;font-size:.86rem;margin:.5rem 0;min-width:0}
+.demo-remix-archive input,.demo-remix-archive button{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #e6bf7c80;border-radius:10px;background:#30243c;color:#fff4db;font:700 .88rem/1.35 system-ui;padding:.55rem .65rem}
+.demo-remix-archive input{color-scheme:dark;display:block}.demo-remix-archive button{cursor:pointer;margin:.35rem 0}
+.demo-remix-archive p{font-size:.8rem;color:#e3d7e8;line-height:1.5;margin:.6rem 0}
+.demo-remix-archive summary:focus-visible,.demo-remix-archive input:focus-visible,.demo-remix-archive button:focus-visible{outline:3px solid #fff0bd;outline-offset:3px}
+.demo-mode-buttons .demo-practice-link{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .55rem;text-align:center;line-height:1.35;overflow-wrap:anywhere;border:1px solid #e6bf7c55;border-radius:10px}
+.demo-mode-buttons button:disabled,.demo-focus-hint:disabled{opacity:.52;cursor:default}
+.web-demo-stage .demo-practice-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.web-demo-stage .demo-next button[hidden]{display:none!important}
+.festival-expert-library .festival-practice-card{border-color:#d4a9e27a;background:radial-gradient(ellipse at 50% 0,#65446e66,#21182e 70%)}
+.festival-expert-library .practice-number{color:#e8c8ff}
+.festival-expert-library .practice-mini-board{border-color:#e8c8ff40}
+.festival-expert-library .expert-library-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0 1.4rem}
+.festival-play-page .atelier-jump{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){.web-demo-stage .demo-practice-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.web-demo-stage .demo-focus-hint{grid-column:1/-1}.festival-expert-library .expert-library-actions>a{width:100%}}
+@media(max-width:360px){.web-demo-stage .demo-practice-tools,.festival-play-page .atelier-jump{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.demo-remix-archive *, .festival-expert-library *{scroll-behavior:auto!important;transition:none!important}}
