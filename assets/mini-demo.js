@@ -9,6 +9,9 @@ const baseBoards=boards.map(b=>b.slice());let dailyDate=null,mode='classic',prac
 /* BEGIN FESTIVAL TRAIL */
 const trailBoards=[["A","B","C","D","A","A","B","D","C","C","B","D","D","C","C","C"],["A","B","C","D","A","A","B","D","B","A","D","D","B","B","C","A"],["B","C","C","D","B","B","C","D","A","B","A","D","A","C","C","D"],["A","A","B","C","D","A","B","C","D","A","D","C","D","A","A","C"],["B","C","C","D","B","B","C","D","A","B","C","D","A","A","D","D"],["A","A","A","B","D","A","A","B","D","A","D","B","D","A","B","B"]];
 const trailGoals=[3,4,4,5,5,6];
+/* Separate expert puzzles; legacy festival trail and share links remain unchanged. */
+const expertBoards=[["A","A","B","B","A","B","B","C","A","A","A","C","D","D","D","C"],["B","B","A","A","B","A","A","A","B","B","B","D","D","B","B","D"],["A","B","B","B","A","B","C","C","A","B","B","B","A","A","C","B"],["C","C","C","A","C","A","C","C","C","C","C","A","C","D","A","B"],["D","D","D","D","D","A","A","D","D","D","B","D","B","C","B","D"],["A","A","B","A","A","A","A","A","A","C","A","A","A","D","A","D"]];
+const expertGoals=[6,7,8,8,9,10];
 function solve(board,prefix,target){
  if(!Array.isArray(board)||board.length!==16||!Array.isArray(prefix)||!Number.isInteger(target)||target<3||target>16)return null;
  const near=(a,b)=>Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1;
@@ -44,6 +47,7 @@ function pathLabel(board,path){const names={A:'Gold',B:'Rose',C:'Jade',D:'Violet
 const dailyButton=document.createElement('button');dailyButton.type='button';dailyButton.textContent='Start daily remix (resets puzzles)';
 dailyButton.setAttribute('aria-pressed','false');root.querySelector('[data-reset]').before(dailyButton);
 const trailButton=document.createElement('button');trailButton.type='button';trailButton.textContent='Start festival trail (6 puzzles)';trailButton.setAttribute('aria-pressed','false');root.querySelector('[data-reset]').before(trailButton);
+const expertButton=document.createElement('button');expertButton.type='button';expertButton.textContent='Start expert trail (6 puzzles)';expertButton.setAttribute('aria-pressed','false');
 function remixBoards(day){
  const order=((day%baseBoards.length)+baseBoards.length)%baseBoards.length;
  const variant=((day%8)+8)%8;
@@ -54,29 +58,37 @@ function remixBoards(day){
  });
 }
 function setMode(next,date=null,index=null){
- if(next==='practice'&&(!Number.isInteger(index)||index<0||index>=trailBoards.length))return;
- mode=next;dailyDate=next==='remix'?date:null;practiceIndex=next==='practice'?index:null;
- const source=next==='practice'?[trailBoards[practiceIndex]]:next==='trail'?trailBoards:next==='remix'?remixBoards(Math.floor(Date.parse(date+'T00:00:00Z')/86400000)):baseBoards;
+ const practice=next==='practice'||next==='expert-practice';
+ const practiceBoards=next==='expert-practice'?expertBoards:trailBoards;
+ if(practice&&(!Number.isInteger(index)||index<0||index>=practiceBoards.length))return;
+ mode=next;dailyDate=next==='remix'?date:null;practiceIndex=practice?index:null;
+ const source=practice?[practiceBoards[practiceIndex]]:next==='expert'?expertBoards:next==='trail'?trailBoards:next==='remix'?remixBoards(Math.floor(Date.parse(date+'T00:00:00Z')/86400000)):baseBoards;
  boards.splice(0,boards.length,...source.map(b=>b.slice()));
  dailyButton.setAttribute('aria-pressed',String(mode==='remix'));
  dailyButton.textContent=dailyDate?'Exit '+dailyDate+' remix (resets puzzles)':'Start daily remix (resets puzzles)';
  trailButton.setAttribute('aria-pressed',String(mode==='trail'));
  trailButton.textContent=mode==='trail'?'Exit festival trail (resets puzzles)':'Start festival trail (6 puzzles)';
+ expertButton.setAttribute('aria-pressed',String(mode==='expert'));
+ expertButton.textContent=mode==='expert'?'Exit expert trail (resets puzzles)':'Start expert trail (6 puzzles)';
 }
 function setDaily(date){setMode(date?'remix':'classic',date);}
-function requiredLength(){return mode==='practice'?trailGoals[practiceIndex]:mode==='trail'?trailGoals[Math.min(round,trailGoals.length-1)]:3;}
+function isPracticeMode(){return mode==='practice'||mode==='expert-practice';}
+function isExpertMode(){return mode==='expert'||mode==='expert-practice';}
+function requiredLength(){const goals=isExpertMode()?expertGoals:trailGoals;return isPracticeMode()?goals[practiceIndex]:(mode==='trail'||mode==='expert')?goals[Math.min(round,goals.length-1)]:3;}
+function practiceHref(index,expert){return '/play/?'+(expert?'demo-expert':'demo-practice')+'='+(index+1)+'#mini-demo';}
 function validDate(value){
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
  const parsed=new Date(value+'T00:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
 }
-try{const params=new URL(window.location.href).searchParams;const requested=params.get('demo-date');if(validDate(requested))setDaily(requested);else if(practiceNumber(params.get('demo-practice'))!==null)setMode('practice',null,practiceNumber(params.get('demo-practice')));else if(params.get('demo-mode')==='trail')setMode('trail');}catch{}
+try{const params=new URL(window.location.href).searchParams;const requested=params.get('demo-date');if(validDate(requested))setDaily(requested);else if(practiceNumber(params.get('demo-practice'))!==null)setMode('practice',null,practiceNumber(params.get('demo-practice')));else if(practiceNumber(params.get('demo-expert'))!==null)setMode('expert-practice',null,practiceNumber(params.get('demo-expert')));else if(params.get('demo-mode')==='expert')setMode('expert');else if(params.get('demo-mode')==='trail')setMode('trail');}catch{}
 dailyButton.addEventListener('click',()=>{
  setDaily(dailyDate?null:new Date().toISOString().slice(0,10));
  root.querySelector('[data-reset]').click();
  if(dailyDate)status.textContent='Daily remix '+dailyDate+' (UTC). Existing puzzles in a different arrangement. '+status.textContent;
 });
 trailButton.addEventListener('click',()=>{setMode(mode==='trail'?'classic':'trail');root.querySelector('[data-reset]').click();status.textContent=mode==='trail'?'Festival trail: six puzzles with rising chain targets. '+status.textContent:status.textContent;});
+expertButton.addEventListener('click',()=>{setMode(mode==='expert'?'classic':'expert');root.querySelector('[data-reset]').click();if(mode==='expert')status.textContent='Expert trail: six longer-chain puzzles. '+status.textContent;});
 function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
 let round=0, selected=[], done=false, hints=[], totalLit=0, longest=0, hintUses=0,roundResults=[];
 let dragEnabled=false, activeDrag=null, showChoices=false;
@@ -98,13 +110,20 @@ const practiceTools=document.createElement('div'),choicesButton=document.createE
 practiceTools.className='demo-practice-tools';choicesButton.type='button';choicesButton.textContent='Show playable choices';choicesButton.setAttribute('aria-pressed','false');
 clearButton.type='button';clearButton.textContent='Clear chain';clearButton.disabled=true;
 choicesStatus.className='demo-choices-status';choicesStatus.id='demo-choices-status';choicesStatus.textContent='Optional guidance highlights choices that can reach the current chain target.';
-choicesButton.setAttribute('aria-describedby',choicesStatus.id);practiceTools.append(choicesButton,clearButton,choicesStatus);
+choicesButton.setAttribute('aria-describedby',choicesStatus.id);const focusHintButton=document.createElement('button');focusHintButton.type='button';focusHintButton.className='demo-focus-hint';focusHintButton.textContent='Focus hinted lantern';focusHintButton.disabled=true;
+focusHintButton.addEventListener('click',()=>{if(!done&&!activeDrag&&hints.length)cells[hints[0]].focus();});
+practiceTools.append(choicesButton,clearButton,focusHintButton,choicesStatus);
 root.querySelector('.web-demo-board').before(practiceTools);
 const modePanel=document.createElement('div'),modeLabel=document.createElement('p'),modeButtons=document.createElement('div');
 modePanel.className='demo-mode-panel';modeLabel.className='demo-mode-label';modeButtons.className='demo-mode-buttons';
 modePanel.setAttribute('role','group');modePanel.setAttribute('aria-label','Puzzle modes');modePanel.append(modeLabel,modeButtons);
-const actions=root.querySelector('.web-demo-actions');practiceTools.before(modePanel);modeButtons.append(dailyButton,trailButton);
+const actions=root.querySelector('.web-demo-actions');practiceTools.before(modePanel);modeButtons.append(dailyButton,trailButton,expertButton);
 const classicButton=document.createElement('button'),practiceLink=document.createElement('a');classicButton.type='button';classicButton.textContent='Start classic puzzles (resets puzzles)';classicButton.addEventListener('click',()=>{setMode('classic');root.querySelector('[data-reset]').click();});practiceLink.setAttribute('href','/play/#practice-library');practiceLink.textContent='Choose an individual practice board';practiceLink.className='demo-practice-link';modeButtons.append(classicButton,practiceLink);
+const expertPracticeLink=document.createElement('a');expertPracticeLink.setAttribute('href','/play/#expert-library');expertPracticeLink.textContent='Choose an expert practice board';expertPracticeLink.className='demo-practice-link';modeButtons.append(expertPracticeLink);
+/* UTC remix archive. Date selection alone never resets the run. */
+const dateDetails=document.createElement('details'),dateSummary=document.createElement('summary'),dateLabel=document.createElement('label'),dateInput=document.createElement('input'),dateStart=document.createElement('button'),dateFeedback=document.createElement('p');
+dateDetails.className='demo-remix-archive';dateSummary.textContent='Replay a daily remix by UTC date';dateLabel.textContent='UTC date';dateInput.type='date';dateInput.min='2000-01-01';dateInput.max='2100-12-31';dateInput.value=dailyDate||new Date().toISOString().slice(0,10);dateInput.setAttribute('aria-label','Daily remix UTC date');dateLabel.append(dateInput);dateStart.type='button';dateStart.textContent='Start selected UTC remix (resets puzzles)';dateFeedback.setAttribute('role','status');dateFeedback.textContent='Classic boards are rearranged by date; some dates repeat layouts.';dateDetails.append(dateSummary,dateLabel,dateStart,dateFeedback);modePanel.append(dateDetails);
+dateStart.addEventListener('click',()=>{const date=dateInput.value;if(!validDate(date)||date<'2000-01-01'||date>'2100-12-31'){dateFeedback.textContent='Choose a valid UTC date from 2000 to 2100.';return;}setDaily(date);root.querySelector('[data-reset]').click();dateFeedback.textContent='Started UTC remix '+date+'.';status.textContent='Daily remix '+date+' (UTC). '+status.textContent;});
 choicesButton.addEventListener('click',()=>{if(activeDrag)return;showChoices=!showChoices;choicesButton.setAttribute('aria-pressed',String(showChoices));choicesButton.textContent=showChoices?'Hide playable choices':'Show playable choices';render(showChoices?'Playable choice guidance on.':'Playable choice guidance off.');});
 function clearSelection(){if(done||activeDrag||!selected.length)return;selected=[];hints=[];render('Chain cleared. Choose a new starting lantern.');}
 clearButton.addEventListener('click',()=>{clearSelection();if(!done)cells[0].focus();});
@@ -119,14 +138,14 @@ function render(message){
   const b=boards[Math.min(round,boards.length-1)],goal=requiredLength(),available=showChoices&&!done?possibleChoices(b,selected,goal):[];
   cells.forEach((cell,i)=>{const k=b[i],n=k.charCodeAt(0)-65;cell.dataset.kind=k;cell.querySelector('span').textContent=symbols[n];cell.setAttribute('aria-label',names[n]+', row '+(Math.floor(i/4)+1)+', column '+(i%4+1)+(selected.includes(i)?', link '+(selected.indexOf(i)+1)+' of '+selected.length:''));cell.setAttribute('aria-pressed',String(selected.includes(i)));cell.dataset.possible=String(available.includes(i));if(available.includes(i))cell.setAttribute('aria-label',cell.getAttribute('aria-label')+', playable choice');cell.disabled=done;cell.dataset.hint=String(hints.includes(i));const order=selected.indexOf(i);cell.dataset.order=order>=0?String(order+1):'';});
   root.querySelector('[data-chain-meter]').textContent=(selected.length>=goal?selected.length+' linked · ready':selected.length+' / '+goal+' linked');root.dataset.chain=String(Math.min(3,Math.floor(3*selected.length/goal)));
-  hintButton.disabled=done;result.hidden=!done;choicesButton.disabled=done;clearButton.disabled=done||!selected.length;choicesStatus.textContent=done?'Run complete.':!showChoices?'Optional guidance highlights choices that can reach the current chain target.':available.length?available.length+' playable '+(available.length===1?'choice':'choices')+' highlighted.':selected.length>=goal?'Your chain meets the target. Light it when ready.':'No target-reaching choice from this path. Undo or clear the chain to try again.';classicButton.disabled=mode==='classic';modeLabel.textContent=(mode==='practice'?'Practice board '+(practiceIndex+1)+' · no run records':mode==='trail'?'Festival trail':mode==='remix'?'Daily remix · '+dailyDate:'Classic puzzles')+' · '+boards.length+(boards.length===1?' board':' boards');if(done){const best=roundResults.reduce((sum,value)=>sum+value.possible,0);recap.textContent='You lit '+totalLit+' of '+best+' possible lanterns across '+boards.length+' puzzles. Longest chain: '+longest+'. Hints used: '+hintUses+'. '+(totalLit===best?'You found the longest chain on every board!':'Replay and try a different path.');roundRecap.replaceChildren();roundResults.forEach((value,i)=>{const li=document.createElement('li');li.textContent='Puzzle '+(i+1)+': '+value.length+' / '+value.possible+' possible · target '+value.target;const review=document.createElement('details'),summary=document.createElement('summary'),chosen=document.createElement('p'),optimal=document.createElement('p');review.className='demo-path-review';summary.textContent='Review paths';chosen.textContent='Your path: '+pathLabel(value.board,value.path);optimal.textContent='One longest path: '+pathLabel(value.board,value.bestPath);const diagrams=document.createElement('div');diagrams.className='demo-path-diagrams';diagrams.append(pathDiagram(value.board,value.path,'Your route'),pathDiagram(value.board,value.bestPath,'Longest route'));review.append(summary,chosen,optimal,diagrams);li.append(review);if(mode==='trail'||mode==='practice'){const replay=document.createElement('a');replay.className='demo-practice-link';replay.setAttribute('href','/play/?demo-practice='+((mode==='practice'?practiceIndex:i)+1)+'#mini-demo');replay.textContent='Practice this board';li.append(replay);}roundRecap.append(li);});}
-  progress.textContent=done?'All puzzles complete':mode==='practice'?'Practice board '+(practiceIndex+1)+' of 6':(mode==='trail'?'Festival trail · ':'')+'Puzzle '+(round+1)+' / '+boards.length;
+  hintButton.disabled=done;result.hidden=!done;choicesButton.disabled=done;clearButton.disabled=done||!selected.length;focusHintButton.disabled=done||!hints.length;nextPracticeButton.hidden=!done||!isPracticeMode()||practiceIndex>=5;nextPracticeButton.textContent='Practice next '+(isExpertMode()?'expert ':'')+'board';choicesStatus.textContent=done?'Run complete.':!showChoices?'Optional guidance highlights choices that can reach the current chain target.':available.length?available.length+' playable '+(available.length===1?'choice':'choices')+' highlighted.':selected.length>=goal?'Your chain meets the target. Light it when ready.':'No target-reaching choice from this path. Undo or clear the chain to try again.';classicButton.disabled=mode==='classic';modeLabel.textContent=(isPracticeMode()?(isExpertMode()?'Expert practice board ':'Practice board ')+(practiceIndex+1)+' · no run records':mode==='expert'?'Expert trail':mode==='trail'?'Festival trail':mode==='remix'?'Daily remix · '+dailyDate:'Classic puzzles')+' · '+boards.length+(boards.length===1?' board':' boards');if(done){const best=roundResults.reduce((sum,value)=>sum+value.possible,0);recap.textContent='You lit '+totalLit+' of '+best+' possible lanterns across '+boards.length+' puzzles. Longest chain: '+longest+'. Hints used: '+hintUses+'. '+(totalLit===best?'You found the longest chain on every board!':'Replay and try a different path.');roundRecap.replaceChildren();roundResults.forEach((value,i)=>{const li=document.createElement('li');li.textContent='Puzzle '+(i+1)+': '+value.length+' / '+value.possible+' possible · target '+value.target;const review=document.createElement('details'),summary=document.createElement('summary'),chosen=document.createElement('p'),optimal=document.createElement('p');review.className='demo-path-review';summary.textContent='Review paths';chosen.textContent='Your path: '+pathLabel(value.board,value.path);optimal.textContent='One longest path: '+pathLabel(value.board,value.bestPath);const diagrams=document.createElement('div');diagrams.className='demo-path-diagrams';diagrams.append(pathDiagram(value.board,value.path,'Your route'),pathDiagram(value.board,value.bestPath,'Longest route'));review.append(summary,chosen,optimal,diagrams);li.append(review);if(mode==='trail'||mode==='expert'||isPracticeMode()){const replay=document.createElement('a');replay.className='demo-practice-link';replay.setAttribute('href',practiceHref(isPracticeMode()?practiceIndex:i,isExpertMode()));replay.textContent='Practice this board';li.append(replay);}roundRecap.append(li);});}
+  progress.textContent=done?'All puzzles complete':isPracticeMode()?(isExpertMode()?'Expert practice board ':'Practice board ')+(practiceIndex+1)+' of 6':(mode==='expert'?'Expert trail · ':mode==='trail'?'Festival trail · ':'')+'Puzzle '+(round+1)+' / '+boards.length;
   score.textContent=round+' / '+boards.length+' solved'; status.textContent=message;
   root.querySelector('[data-light]').disabled=done||selected.length<goal;root.querySelector('[data-undo]').disabled=done||selected.length===0;
   inspectBoard(b,goal);
   updatePathOverlay();
 }
-function advance(){finishDrag(false);const board=boards[round].slice(),possible=maximumChain(board);roundResults.push({length:selected.length,target:requiredLength(),possible,board,path:selected.slice(),bestPath:solve(board,[],possible)||[]});totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done&&mode!=='practice')personalRecords.record(mode,totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
+function advance(){finishDrag(false);const board=boards[round].slice(),possible=maximumChain(board);roundResults.push({length:selected.length,target:requiredLength(),possible,board,path:selected.slice(),bestPath:solve(board,[],possible)||[]});totalLit+=selected.length;longest=Math.max(longest,selected.length);round++;selected=[];hints=[];done=round===boards.length;if(done&&!isPracticeMode())personalRecords.record(mode,totalLit,hintUses);render(done?'Wonderful! You solved every puzzle. Restart to play again.':'Great! Next puzzle is ready.'); if(done)resultHeading.focus();else cells[0].focus();}
 root.querySelector('[data-reset]').addEventListener('click',()=>{finishDrag(false);round=0;selected=[];hints=[];done=false;roundResults=[];totalLit=longest=hintUses=0;render('Select a lantern to begin your chain. Target: '+requiredLength()+' matching lanterns.');cells[0].focus();});
 cells.forEach((cell,i)=>cell.addEventListener('click',event=>{if(done||activeDrag||(dragEnabled&&event.detail>0))return;hints=[];if(!selected.length){selected=[i];render('Choose a matching neighboring lantern.');return}const last=selected[selected.length-1];if(i===last||(selected.length>1&&i===selected[selected.length-2])){selected.pop();render('Removed the last lantern.');return}if(selected.includes(i)||!adjacent(last,i)||boards[round][last]!==boards[round][i]){render('Choose an unused neighboring lantern of the same color.');return}selected.push(i);render(selected.length>=requiredLength()?'Chain ready! Light it or connect more lanterns.':selected.length+' linked. Keep going.');}));
 root.querySelector('[data-undo]').addEventListener('click',()=>{if(activeDrag)return;if(selected.length){const wasFocused=document.activeElement===root.querySelector('[data-undo]');hints=[];selected.pop();render('Removed the last lantern.');if(!selected.length&&wasFocused)cells[0].focus();}});
@@ -200,10 +219,12 @@ resultHeading.tabIndex=-1;
 const replayButton=document.createElement('button');replayButton.type='button';replayButton.className='demo-replay-button';replayButton.textContent='Play again';
 replayButton.addEventListener('click',()=>root.querySelector('[data-reset]').click());
 result.append(replayButton);
+const nextPracticeButton=document.createElement('button');nextPracticeButton.type='button';nextPracticeButton.className='demo-replay-button';nextPracticeButton.textContent='Practice next board';nextPracticeButton.hidden=true;
+nextPracticeButton.addEventListener('click',()=>{if(!done||!isPracticeMode()||practiceIndex>=5)return;setMode(mode,null,practiceIndex+1);root.querySelector('[data-reset]').click();});result.append(nextPracticeButton);
 
 /* Personal demo records. Fixed, anonymous numeric summaries only. */
 function makeDemoRecords(mount){
- const rules={"classic":{"label":"Classic puzzle","single":"trail solved","plural":"trails solved","min":9,"max":48,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000},"remix":{"label":"Daily remix","single":"trail solved","plural":"trails solved","min":9,"max":48,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000},"trail":{"label":"Festival trail","single":"trail solved","plural":"trails solved","min":27,"max":96,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000}};
+ const rules={"classic":{"label":"Classic puzzle","single":"trail solved","plural":"trails solved","min":9,"max":48,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000},"remix":{"label":"Daily remix","single":"trail solved","plural":"trails solved","min":9,"max":48,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000},"trail":{"label":"Festival trail","single":"trail solved","plural":"trails solved","min":27,"max":96,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000},"expert":{"label":"Expert trail","single":"trail solved","plural":"trails solved","min":48,"max":96,"direction":"max","metric":" lanterns","detail":" hints","detailMax":1000000}};
  const storageKey="glowfall.web-demo.records.v1";
  const persistent=true;
  let records=Object.create(null), saving=false;
@@ -334,8 +355,8 @@ makePlayGuide(root);
  button.addEventListener('click',async()=>{
    if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
    try{
-     let text=(()=>'Glowfall browser puzzle: '+totalLit+' lanterns lit, longest chain '+longest+', '+hintUses+' hints. '+(dailyDate?'Daily remix '+dailyDate+' UTC. Open this link to try the same remix.':mode==='practice'?'Practice board '+(practiceIndex+1)+' of 6. Can you find a longer chain?':mode==='trail'?'Festival trail: six puzzles. Can you beat my total?':'Classic puzzles. Can you light a longer chain?'))();
-     const url=new URL(window.location.href);url.search='';if(dailyDate)url.searchParams.set('demo-date',dailyDate);else if(mode==='practice')url.searchParams.set('demo-practice',String(practiceIndex+1));else if(mode==='trail')url.searchParams.set('demo-mode','trail');url.hash="#mini-demo";text+='\n'+url.href;
+     let text=(()=>'Glowfall browser puzzle: '+totalLit+' lanterns lit, longest chain '+longest+', '+hintUses+' hints. '+(dailyDate?'Daily remix '+dailyDate+' UTC. Open this link to try the same remix.':isPracticeMode()?(isExpertMode()?'Expert practice board ':'Practice board ')+(practiceIndex+1)+' of 6. Can you find a longer chain?':mode==='expert'?'Expert trail: six longer-chain puzzles. Can you beat my total?':mode==='trail'?'Festival trail: six puzzles. Can you beat my total?':'Classic puzzles. Can you light a longer chain?'))();
+     const url=new URL(window.location.href);url.search='';if(dailyDate)url.searchParams.set('demo-date',dailyDate);else if(isPracticeMode())url.searchParams.set(isExpertMode()?'demo-expert':'demo-practice',String(practiceIndex+1));else if(mode==='expert')url.searchParams.set('demo-mode','expert');else if(mode==='trail')url.searchParams.set('demo-mode','trail');url.hash="#mini-demo";text+='\n'+url.href;
      if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
      try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
      catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
@@ -343,7 +364,7 @@ makePlayGuide(root);
    finally{busy=false;}
  });
 }
-render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':mode==='practice'?'Practice board '+(practiceIndex+1)+' · no run records. ':mode==='trail'?'Festival trail · six puzzles. ':'')+'Select a lantern to begin your chain. Target: '+requiredLength()+' matching lanterns.');
+render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':isPracticeMode()?(isExpertMode()?'Expert practice board ':'Practice board ')+(practiceIndex+1)+' · no run records. ':mode==='expert'?'Expert trail · six puzzles. ':mode==='trail'?'Festival trail · six puzzles. ':'')+'Select a lantern to begin your chain. Target: '+requiredLength()+' matching lanterns.');
 })();
 /* Accessible screenshot viewer; original links remain the fallback. */
 (() => {

@@ -1,5 +1,5 @@
 {
-  "release": "festival-2026-12-01-r101",
+  "release": "festival-2026-12-01-r111",
   "homepageMarker": "A different night for every mood.",
   "routes": [
     "/",
@@ -55,7 +55,8 @@
     "/assets/shrine-art/shrine_star_orchard.webp",
     "/assets/shrine-art/shrine_founders_halo.webp",
     "/assets/festival-handbook.css",
-    "/assets/festival-handbook.js"
+    "/assets/festival-handbook.js",
+    "/assets/festival-expert.css"
   ],
   "notes": "Website release identifier, not a native app version or deployment receipt."
 }

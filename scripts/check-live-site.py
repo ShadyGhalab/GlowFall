@@ -14,7 +14,7 @@ MARKERS = {
     "/shrine/": ["Restore the shrine, one piece at a time.", "Fifteen decorations to discover", "Material planner", "Track companion bonds", "Five cosmetic slots"],
     "/journey/": ["Follow the lantern trail.", "Level explorer", "Chain score workshop", "When mechanics enter the journey"],
     "/": ["Your festival field guide.", "A little magic by your side.", "Enter the shrine atelier"],
-    "/play/": ["Play a little festival magic.", "Choose one practice board.", "Start a browser puzzle"],
+    "/play/": ["Play a little festival magic.", "Choose one practice board.", "Start a browser puzzle", "Six expert practice boards.", "Expert trail"],
     "/lantern-chain-strategy/": ["Lantern chain puzzle strategy", "Find a connected path"],
     "/de/lantern-chain-strategy/": ["Strategie für Laternen-Kettenrätsel", "Einen verbundenen Pfad finden"],
     "/guide/": ["Your first chain", "Meet the bonus helpers", "Powers, obstacles and encounters", "Four kinds of night"],
