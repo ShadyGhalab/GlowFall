@@ -1,6 +1,6 @@
 /* Festival atelier: original game artwork, never simulated native screenshots. */
 .atelier-shell{margin:1.3rem 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
-.atelier-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:5/4;min-height:220px;border:1px solid #d5ad7866;border-radius:22px;background:radial-gradient(ellipse at 50% 34%,#384a74,#211c38 55%,#11101f 90%);display:grid;grid-template-rows:1fr 1.4fr;align-items:center;padding:clamp(.65rem,2vw,1.4rem)}
+.atelier-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:5/4;min-height:220px;border:1px solid #d5ad7866;border-radius:22px;background:radial-gradient(ellipse at 50% 34%,#384a74,#211c38 55%,#11101f 90%);display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.4fr);align-items:center;padding:clamp(.65rem,2vw,1.4rem)}
 .atelier-scene[data-theme="founder"]{background:radial-gradient(ellipse at 50% 34%,#806048,#3b234c 60%,#170e25 90%)}
 .atelier-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 22%,#fff0c52d,transparent 30%),repeating-linear-gradient(90deg,transparent 0 16%,#c9b8ff0b 16.3% 16.6%);pointer-events:none}
 .atelier-scene .atelier-garland{width:100%;height:auto;max-height:100%;object-fit:contain;align-self:start;filter:drop-shadow(0 5px 18px #ffa34b55)}
@@ -45,5 +45,6 @@
 .atelier-home-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}
 .atelier-home-link a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:700px){.atelier-shell{grid-template-columns:minmax(0,1fr)}.atelier-jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.atelier-exhibit .shrine-art-card:nth-child(1){grid-column:auto}.atelier-exhibit .shrine-art-card:nth-child(1)>a{aspect-ratio:4/3}}
 @media(max-width:460px){.atelier-jump{grid-template-columns:minmax(0,1fr)}.atelier-exhibit .shrine-art-card:nth-child(1){grid-column:auto}.atelier-exhibit .shrine-art-card:nth-child(1)>a{aspect-ratio:4/3}.atelier-filter button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.atelier-shell *,.atelier-jump *{transition:none!important}}
