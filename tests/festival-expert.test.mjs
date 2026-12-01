@@ -18,6 +18,6 @@ test('all expert preview tiles exactly match the playable board and link',()=>{
 });
 test('expert release assets and share routing are versioned and practice is excluded from records',()=>{
  const manifest=JSON.parse(read('site-release.json'));
- for(const p of ['index.html','play/index.html']){const html=read(p);assert.ok(html.includes('Website release: '+manifest.release));assert.ok(html.includes('mini-demo.js?v=r111'));assert.ok(html.includes('festival-expert.css?v=r111'));}
+ for(const p of ['index.html','play/index.html']){const html=read(p);assert.ok(html.includes('Website release: '+manifest.release));assert.ok(html.includes('mini-demo.js?v='+manifest.release.split('-').at(-1)));assert.ok(html.includes('festival-expert.css?v=r111'));}
  assert.ok(manifest.assets.includes('/assets/festival-expert.css'));assert.match(source,/url\.searchParams\.set\('demo-mode','expert'\)/);assert.match(source,/isExpertMode\(\)\?'demo-expert':'demo-practice'/);assert.match(source,/if\(done&&!isPracticeMode\(\)\)personalRecords\.record/);
 });
