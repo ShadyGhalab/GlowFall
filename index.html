@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://glowfall.app/beta/store/feature.jpg">
   <meta name="twitter:image:alt" content="Illustrated golden spirit in a lantern-lit Japanese festival">
   <meta name="theme-color" content="#141023">
-  <meta name="glowfall-site-release" content="festival-2026-12-01-r21">
+  <meta name="glowfall-site-release" content="festival-2026-12-01-r31">
   <meta name="apple-itunes-app" content="app-id=6771706543">
   <link rel="canonical" href="https://glowfall.app/">
   <link rel="icon" href="assets/ios/app-icon.png" type="image/png">
@@ -26,7 +26,8 @@
   <link rel="stylesheet" href="assets/mini-demo.css">
   <link rel="stylesheet" href="assets/festival-home.css">
   <link rel="stylesheet" href="assets/festival-depth.css?v=r21">
-  <script defer src="assets/mini-demo.js?v=r21"></script>
+  <link rel="stylesheet" href="assets/festival-trail.css?v=r31">
+  <script defer src="assets/mini-demo.js?v=r31"></script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -85,7 +86,7 @@
     <a class="brand" href="#top" aria-label="Glowfall home"><img class="festival-brand-icon" src="assets/ios/app-icon.png" width="40" height="40" alt=""><span>Glowfall</span></a>
     <button type="button" class="website-menu-toggle" id="website-menu-toggle" aria-controls="website-primary-links" aria-expanded="false" hidden>Explore menu</button>
     <nav aria-label="Explore the game" id="website-primary-links">
-      <a href="#play">Gameplay</a><a href="#events">Festival</a><a href="#shrine">Journey</a><a href="#mini-demo">Try it</a><a href="#screens">Screens</a><a href="/guide/">Guide</a><a href="/beta/">Android beta</a>
+      <a href="#play">Gameplay</a><a href="#events">Festival</a><a href="#shrine">Journey</a><a href="/play/">Play online</a><a href="#screens">Screens</a><a href="/guide/">Guide</a><a href="/beta/">Android beta</a>
     </nav>
     <a class="nav-store" href="https://apps.apple.com/us/app/glowfall-match-3-puzzle/id6771706543">App Store</a>
   </header>
@@ -143,7 +144,7 @@
     <section class="festival-section festival-artifact" id="shrine-art" aria-labelledby="shrine-art-title"><figure><a href="assets/ios/shrine-comet-vane.png"><img src="assets/ios/shrine-comet-vane.png" width="1293" height="1217" loading="lazy" decoding="async" alt="Ornate bronze and gold shrine ornament with a crescent moon and a star"></a><figcaption>Comet Vane · artwork from the native iOS asset catalog</figcaption></figure><div><p class="eyebrow">From the native art collection</p><h2 id="shrine-art-title">Small details.<br>A world of character.</h2><p>The Comet Vane is one of the painted decorations in Glowfall's iOS shrine artwork. Its crescent and star sit on an ornate golden fixture. Individual decorations and requirements depend on the app version and progress.</p><a class="button secondary" href="/world/#shrines">Explore shrine looks</a><p class="festival-provenance">Original app artwork, shown on its own rather than as a gameplay screenshot.</p></div></section>
     <section class="festival-section festival-comfort" aria-labelledby="comfort-title"><div><p class="eyebrow">05 / Play your way</p><h2 id="comfort-title">Make each session yours.</h2><p>Choose an unlocked level, adjust music, sound and haptics in supported iOS versions, and explore the available accessibility settings. Use Game Center for supported score and achievement features.</p><p class="festival-provenance">Features depend on your installed version and device. For accessibility questions, contact <a href="mailto:support@glowfall.app">support@glowfall.app</a>.</p></div><div class="festival-comfort-card"><h3>Cozy or challenging?</h3><p>Try a short puzzle night, master tricky objectives, or return to an unlocked level for another attempt.</p><a class="button secondary" href="#mini-demo">Practice a chain</a></div></section>
       <section class="section web-demo" id="mini-demo" aria-labelledby="mini-demo-title">
-        <div class="web-demo-copy"><p class="web-demo-kicker">Try a mini game</p><h2 id="mini-demo-title">A little light in the sky</h2><p>Choose neighboring lanterns of the same color. Connect at least three, then light the chain. Complete three small lantern puzzles.</p><p class="web-demo-note">A simplified browser puzzle inspired by the app. No account or purchases. Optional browser-local records are separate from native progress.</p></div>
+        <div class="web-demo-copy"><p class="web-demo-kicker">Try a mini game</p><h2 id="mini-demo-title">A little light in the sky</h2><p>Choose neighboring lanterns of the same color. Connect at least three, then light the chain. Play three classic puzzles, try a daily remix, or choose the six-puzzle festival trail with rising chain targets.</p><p class="web-demo-note">A simplified browser puzzle inspired by the app. No account or purchases. Optional browser-local records are separate from native progress.</p><div class="festival-play-links"><a class="button secondary" href="/play/">Open the dedicated play page</a><a href="/play/?demo-mode=trail#mini-demo">Try the six-puzzle festival trail</a></div></div>
         <div class="web-demo-stage" data-game="chain">
           <div class="lantern-workshop-head"><span>THE LANTERN WORKSHOP</span><h3>Light a lantern chain</h3><div class="chain-meter" aria-hidden="true"><i></i><i></i><i></i></div><p data-chain-meter>0 / 3 linked</p></div>
           <div class="web-demo-progress"><span data-progress>Puzzle 1 / 3</span><strong data-score>0 / 3 solved</strong></div>
@@ -158,6 +159,7 @@
 
     <section id="screens" class="section screens-section lantern-gallery-section festival-gallery" aria-labelledby="screens-title">
       <div class="section-heading compact"><p class="eyebrow">05 / Festival gallery</p><h2 id="screens-title">A closer look at the festival.</h2><p>These eight captures show the Android beta edition of Lantern Pop. They illustrate the updated festival setting and mechanics; the iOS interface, levels and available features may differ. Open any image for the full frame. For iPhone and iPad screenshots, visit the <a href="https://apps.apple.com/us/app/glowfall-match-3-puzzle/id6771706543">App Store listing</a>.</p></div>
+      <div class="festival-native-media"><img src="assets/ios/app-icon.png" width="72" height="72" alt="" loading="lazy" decoding="async"><div><p class="eyebrow">iPhone &amp; iPad</p><h3>See the published iOS screenshots</h3><p>The official App Store listing is the current source for native release captures. The Android preview gallery below is a separate platform.</p></div><a class="button secondary" href="https://apps.apple.com/us/app/glowfall-match-3-puzzle/id6771706543">View on the App Store</a></div>
       <div class="lantern-gallery" role="region" aria-label="Android beta festival preview screenshots" tabindex="0">
           <figure><a href="beta/store/screens/04-lantern-ghost.jpg" aria-label="Open Lantern Ghost Android beta preview"><img src="beta/store/screens/04-lantern-ghost.jpg" alt="Lantern Ghost — Android beta preview" width="720" height="1440" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">01</span><div><strong>Lantern Ghost</strong><small>Challenge a mischievous yokai boss.</small></div></figcaption></figure>
           <figure><a href="beta/store/screens/02-chains.jpg" aria-label="Open Lantern chains Android beta preview"><img src="beta/store/screens/02-chains.jpg" alt="Lantern chains — Android beta preview" width="720" height="1440" loading="lazy" decoding="async"></a><figcaption><span aria-hidden="true">02</span><div><strong>Lantern chains</strong><small>Connect matching colors and set up combos.</small></div></figcaption></figure>
