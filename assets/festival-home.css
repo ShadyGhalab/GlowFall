@@ -1,0 +1,76 @@
+/* Festival homepage only. Keep the existing shared, privacy and mini-demo styles intact. */
+.festival-home{--festival-night:#141023;--festival-panel:#211a33;--festival-text:#fff3dd;--festival-muted:#e0d3e6;--festival-gold:#ffcf80;--festival-pink:#ffa3a2;--festival-line:#a47b724d;background:radial-gradient(ellipse at 75% 4%,#432742 0,transparent 35rem),radial-gradient(ellipse at 5% 48%,#252f45 0,transparent 36rem),linear-gradient(180deg,#141023,#171025 65%,#110e1c);color:var(--festival-text)}
+.festival-home::before{background:none}
+.festival-home .site-header{background:#141023f5;border-bottom-color:var(--festival-line)}
+.festival-brand-icon{width:40px;height:40px;border-radius:11px;object-fit:cover}
+.festival-home .brand{gap:.65rem;letter-spacing:-.03em}
+.festival-home a:focus-visible,.festival-home button:focus-visible{outline:3px solid #ffe2a4;outline-offset:4px}
+.festival-hero,.festival-section,.festival-strip{max-width:1220px;margin-inline:auto;padding-inline:clamp(1rem,5vw,3rem)}
+.festival-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,5vw,4.5rem);padding-top:clamp(2rem,6vw,5rem);padding-bottom:clamp(2rem,5vw,4rem);min-height:0}
+.festival-hero-copy,.festival-hero-art,.festival-section>*{min-width:0}
+.festival-label{display:flex;align-items:center;gap:.55rem;color:var(--festival-gold);text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.72rem;margin:0 0 1.1rem}
+.festival-dot{width:.65rem;height:.65rem;border-radius:50%;background:#ffcf80;box-shadow:0 0 17px #ffae67}
+.festival-app-identity{display:flex;align-items:center;gap:1rem;margin-bottom:1.55rem}
+.festival-app-identity img{width:clamp(58px,8vw,82px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 12px 30px #0007;border:1px solid #ffcf8055}
+.festival-app-identity strong{display:block;font-size:1.35rem;letter-spacing:-.02em}
+.festival-app-identity span{display:block;font-size:.86rem;color:var(--festival-muted)}
+.festival-home .festival-hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(2.8rem,5.6vw,5.1rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 1.3rem;text-wrap:balance;color:#fff4db}
+.festival-hero h1 em{font-style:normal;color:var(--festival-gold)}
+.festival-lede,.festival-heading>p:not(.eyebrow),.festival-journey-copy>p:not(.eyebrow),.festival-comfort p{font-size:clamp(1rem,1.65vw,1.13rem);line-height:1.75;color:var(--festival-muted);max-width:58ch}
+.festival-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:.75rem;margin:1.55rem 0 1rem}
+.festival-home .store-button,.festival-home .nav-store{background:linear-gradient(130deg,#ffe5a2,#ffbd75);color:#251624;box-shadow:0 10px 24px #f49b4d25;border-radius:12px}
+.festival-home .button.secondary{border:1px solid #e7b78480;background:#2d203d;border-radius:12px;color:#fff3dd;min-height:48px}
+.festival-home .button.secondary:hover{background:#3c294d;border-color:#ffd18b}
+.festival-availability,.festival-provenance{color:var(--festival-muted);font-size:.85rem!important;line-height:1.55!important}
+.festival-availability a,.festival-provenance a,.festival-gallery .section-heading a{color:var(--festival-gold);text-decoration:underline;text-underline-offset:.2em}
+.festival-hero-art{position:relative;isolation:isolate;margin:0;padding:clamp(.65rem,2vw,1.2rem)}
+.festival-art-backdrop{position:absolute;inset:8% 0 15%;z-index:-1;background:radial-gradient(circle at 50% 35%,#ad625c55,transparent 66%),radial-gradient(circle at 80% 75%,#526e9e66,transparent 58%);border:1px solid #d5987b44;border-radius:44% 44% 19% 19%}
+.festival-phone-pair{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:clamp(.5rem,1.5vw,1rem);max-width:520px;margin:auto}
+.festival-phone{min-width:0;overflow:hidden;padding:5px;border:1px solid #e6b88a88;background:#100d1c;border-radius:clamp(13px,3vw,26px);box-shadow:0 20px 46px #0008}
+.festival-phone img{width:100%;height:auto;aspect-ratio:1/2;object-fit:contain;border-radius:clamp(9px,2.4vw,20px)}
+.festival-phone-side{margin-top:11%;border-color:#b5b7df88}
+.festival-hero-art figcaption,.festival-journey-art figcaption{text-align:center;color:#e3d4e5;font-size:.78rem;line-height:1.45;margin:.8rem 0 0}
+.festival-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-block:0 clamp(2.5rem,6vw,4.5rem)}
+.festival-strip>div{background:#261d36;border:1px solid var(--festival-line);padding:clamp(.9rem,2vw,1.4rem);display:grid;gap:.25rem}
+.festival-strip>div:first-child{border-radius:16px 0 0 16px}.festival-strip>div:last-child{border-radius:0 16px 16px 0}
+.festival-strip strong{color:var(--festival-gold);font-size:clamp(1.05rem,2vw,1.35rem)}
+.festival-strip span{color:var(--festival-muted);font-size:.88rem}
+.festival-section{padding-block:clamp(2.4rem,5vw,4.2rem)}
+.festival-heading{margin-bottom:clamp(1.2rem,3vw,2rem)}
+.festival-home .festival-section h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.09;color:#fff4db;margin-bottom:1rem;text-wrap:balance}
+.festival-home .eyebrow{color:var(--festival-gold);letter-spacing:.11em}
+.festival-gameplay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.festival-feature,.festival-event,.festival-comfort-card{background:linear-gradient(155deg,#30233d,#211a33);border:1px solid var(--festival-line);border-radius:20px;overflow:hidden;min-width:0}
+.festival-feature{padding:clamp(1.15rem,2.5vw,1.9rem)}
+.festival-feature-number{display:block;color:var(--festival-gold);font-size:.8rem;font-weight:800;margin-bottom:1rem}
+.festival-feature h3,.festival-event h3,.festival-comfort-card h3{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.2;color:#fff4db}
+.festival-feature p,.festival-event p:not(.eyebrow),.festival-rituals dd,.festival-comfort-card p{color:var(--festival-muted);line-height:1.65;font-size:.96rem}
+.festival-power-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.2rem}
+.festival-power-row span{display:grid;justify-items:center;align-content:center;gap:.2rem;flex:1 1 4.3rem;border:1px solid #f1b66f4d;background:#35233d;border-radius:12px;color:#ffcf80;padding:.55rem .25rem;font-size:1.3rem}
+.festival-power-row b{font-size:.64rem;color:#fff3dd}
+.festival-events{border-top:1px solid var(--festival-line)}
+.festival-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.5rem)}
+.festival-event{display:flex;flex-direction:column}
+.festival-event>a{display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 40%,#56364c,#171326 78%);padding:.8rem;border-bottom:1px solid var(--festival-line)}
+.festival-event img{width:auto;height:auto;max-height:390px;max-width:100%;border-radius:12px;object-fit:contain}
+.festival-event>div{padding:clamp(1rem,2.2vw,1.5rem)}
+.festival-event .eyebrow{font-size:.65rem;line-height:1.5}
+.festival-journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem);border-top:1px solid var(--festival-line)}
+.festival-journey-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:.8rem}
+.festival-journey-art figure{margin:0;min-width:0}
+.festival-journey-art img{width:100%;height:auto;max-height:485px;object-fit:contain;border:1px solid #ffcf8055;border-radius:18px;background:#141023}
+.festival-rituals{margin:1.25rem 0 0}
+.festival-rituals>div{padding:1rem 0;border-top:1px solid var(--festival-line)}
+.festival-rituals dt{font-weight:800;color:var(--festival-gold);margin-bottom:.3rem}
+.festival-rituals dd{margin:0}
+.festival-comfort{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:1.4rem;border-top:1px solid var(--festival-line)}
+.festival-comfort-card{padding:clamp(1rem,3vw,2rem)}
+.festival-gallery{border-top:1px solid var(--festival-line)}
+.festival-gallery .lantern-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+.festival-gallery .lantern-gallery figure{min-width:0}
+.festival-gallery .lantern-gallery figcaption small{line-height:1.4}
+.festival-home .download-paths{--path-bg:#1e172c;--path-card:#2d213b;--path-accent:#ffcf80;--path-ink:#fff3dd;--path-line:#b28a78}
+@media(max-width:900px){.festival-hero{gap:1.2rem}.festival-gameplay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.festival-feature-wide{grid-column:1/-1}.festival-gallery .lantern-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.festival-hero,.festival-journey,.festival-comfort{grid-template-columns:minmax(0,1fr)}.festival-hero{padding-top:1.7rem}.festival-hero-art{max-width:420px;margin-inline:auto}.festival-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.festival-strip>div{border-radius:12px!important}.festival-event-grid{grid-template-columns:minmax(0,1fr)}.festival-event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}.festival-event>a{padding:.5rem;border-bottom:0;border-right:1px solid var(--festival-line);align-self:stretch}.festival-event img{max-height:300px}.festival-event>div{padding:.85rem}.festival-event .eyebrow{letter-spacing:.04em}.festival-journey-copy{grid-row:1}.festival-home .festival-hero h1{font-size:clamp(2.5rem,9vw,4.1rem)}}
+@media(max-width:410px){.festival-gameplay-grid,.festival-gallery .lantern-gallery{grid-template-columns:minmax(0,1fr)}.festival-actions>a{width:100%}.festival-event{grid-template-columns:minmax(0,1fr)}.festival-event>a{border-right:0;border-bottom:1px solid var(--festival-line)}.festival-event img{max-height:340px}.festival-strip span{font-size:.77rem}}
+@media(prefers-reduced-motion:reduce){.festival-home *{scroll-behavior:auto!important}}
