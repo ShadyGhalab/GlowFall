@@ -34,3 +34,7 @@ The dedicated `/play/` route uses the same puzzle script as the landing page. Cl
 ## Festival follow-up (rounds 32–41)
 
 The practice controls and shrine artwork collection are documented in [rounds 32–41](docs/festival-rounds-32-41.md). The local iOS media importer supports `--device iphone`, `--device ipad` and `--device both`; the resulting `review.html` and manifest are for manual review, not automatic publication.
+
+## Festival follow-up (rounds 42–51)
+
+See [rounds 42–51](docs/festival-rounds-42-51.md) for individual practice, native gameplay reference, reviewed-media preparation and the read-only JSON deployment audit. No automatic publishing or CI was added.
