@@ -1,5 +1,5 @@
 {
-  "release": "festival-2026-12-01-r61",
+  "release": "festival-2026-12-01-r71",
   "homepageMarker": "A different night for every mood.",
   "routes": [
     "/",
@@ -34,7 +34,9 @@
     "/assets/spirits/spirit_chain_sprite.webp",
     "/assets/spirits/spirit_firefly_drifter.webp",
     "/assets/spirits/spirit_sky_kite.webp",
-    "/assets/spirits/spirit_golden_wisp.webp"
+    "/assets/spirits/spirit_golden_wisp.webp",
+    "/assets/festival-atelier.css",
+    "/assets/festival-atelier.js"
   ],
   "notes": "Website release identifier, not a native app version or deployment receipt."
 }

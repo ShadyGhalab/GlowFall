@@ -1,0 +1,50 @@
+/* Festival atelier: original game artwork, never simulated native screenshots. */
+.atelier-shell{margin:1.3rem 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.atelier-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:5/4;min-height:220px;border:1px solid #d5ad7866;border-radius:22px;background:radial-gradient(ellipse at 50% 34%,#384a74,#211c38 55%,#11101f 90%);display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.4fr);align-items:center;padding:clamp(.65rem,2vw,1.4rem)}
+.atelier-scene[data-theme="founder"]{background:radial-gradient(ellipse at 50% 34%,#806048,#3b234c 60%,#170e25 90%)}
+.atelier-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 22%,#fff0c52d,transparent 30%),repeating-linear-gradient(90deg,transparent 0 16%,#c9b8ff0b 16.3% 16.6%);pointer-events:none}
+.atelier-scene .atelier-garland{width:100%;height:auto;max-height:100%;object-fit:contain;align-self:start;filter:drop-shadow(0 5px 18px #ffa34b55)}
+.atelier-art-row{display:flex;align-items:end;justify-content:space-evenly;gap:4%;min-height:0;align-self:stretch}
+.atelier-art-row img{width:43%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #080611bb)}
+.atelier-art-row .atelier-vane{width:34%}
+.atelier-caption{font-size:.82rem;color:#ddd0e1;margin:.6rem 0 0;line-height:1.5}
+.atelier-controls{display:grid;gap:.75rem;align-content:start}
+.atelier-controls fieldset{margin:0;padding:1rem;border:1px solid #e8c58a55;background:#21182f;border-radius:16px;min-width:0}
+.atelier-controls legend{font-weight:750;color:#ffdfab;padding:0 .4rem}
+.atelier-options{display:grid;gap:.6rem}
+.atelier-options label{display:flex;align-items:center;gap:.7rem;min-height:44px;background:#31243e;border:1px solid #e8c58a40;border-radius:10px;padding:.65rem;cursor:pointer}
+.atelier-options input{accent-color:#ffcf80;width:1.15rem;height:1.15rem;flex:none}
+.atelier-options strong,.atelier-options small{display:block;line-height:1.45}
+.atelier-options small{color:#e4d7e9}
+.atelier-status{color:#ffe5bd;min-height:1.5em}
+.atelier-compare{border:1px solid #e8c58a44;border-radius:14px;overflow-x:auto;background:#20182e;margin:1.1rem 0}
+.atelier-compare table{width:100%;border-collapse:collapse;min-width:34rem;text-align:left;font-size:.88rem}
+.atelier-compare caption{padding:.8rem;text-align:left;color:#ffdfab;font-weight:750}
+.atelier-compare th,.atelier-compare td{padding:.7rem .75rem;border-bottom:1px solid #ffffff18;vertical-align:top}
+.atelier-compare thead th{background:#332542;color:#ffe5bd}
+.atelier-compare tbody th{color:#ffdfab}
+.atelier-compare tr:last-child>*{border-bottom:0}
+.atelier-picker{padding:1rem;background:#251b35;border:1px solid #e8c58a44;border-radius:16px;margin:1rem 0;display:grid;gap:.65rem}
+.atelier-picker label{font-weight:750;color:#ffdfab}
+.atelier-picker select{font:inherit;background:#352843;color:#fff4db;border:1px solid #d6b17c88;border-radius:10px;padding:.65rem;min-height:46px;max-width:100%}
+.atelier-picker a{color:#ffdfab;font-weight:750}
+.atelier-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .4rem}
+.atelier-filter button{font:inherit;font-weight:700;color:#fff1dc;background:#30243c;border:1px solid #d9b07b66;border-radius:999px;min-height:44px;padding:.5rem .85rem;cursor:pointer}
+.atelier-filter button[aria-pressed=true]{background:#ffcf80;color:#251624;border-color:#ffcf80}
+.atelier-filter[hidden],.atelier-picker[hidden],.atelier-controls fieldset[hidden],[data-atelier-art][hidden]{display:none!important}
+.atelier-count{font-size:.86rem;color:#e4d7e9}
+.atelier-exhibit .shrine-art-card>a{aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 50%,#775b744d,#170f24 80%)}
+.atelier-exhibit .shrine-art-card img{max-height:290px}
+.atelier-exhibit .shrine-art-card figcaption{border-top:1px solid #ffffff15}
+.atelier-exhibit .shrine-art-card:nth-child(1){grid-column:span 2}
+.atelier-exhibit .shrine-art-card:nth-child(1)>a{aspect-ratio:3/1}
+.atelier-jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.2rem 0}
+.atelier-jump a{display:grid;align-content:start;gap:.4rem;padding:1rem;min-height:44px;color:#fff1dc!important;background:linear-gradient(145deg,#392743,#221a31);border:1px solid #e8c58a55;border-radius:16px;text-decoration:none}
+.atelier-jump strong{font-family:Georgia,serif;color:#ffdfab;font-size:1.2rem}.atelier-jump span{font-size:.87rem;line-height:1.5;color:#e4d7e9}
+.atelier-jump a:hover{border-color:#ffcf80}.atelier-jump a:focus-visible,.atelier-filter button:focus-visible,.atelier-picker select:focus-visible,.atelier-options input:focus-visible,.atelier-compare:focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+.atelier-home-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}
+.atelier-home-link a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){.atelier-shell{grid-template-columns:minmax(0,1fr)}.atelier-jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.atelier-exhibit .shrine-art-card:nth-child(1){grid-column:auto}.atelier-exhibit .shrine-art-card:nth-child(1)>a{aspect-ratio:4/3}}
+@media(max-width:460px){.atelier-jump{grid-template-columns:minmax(0,1fr)}.atelier-exhibit .shrine-art-card:nth-child(1){grid-column:auto}.atelier-exhibit .shrine-art-card:nth-child(1)>a{aspect-ratio:4/3}.atelier-filter button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.atelier-shell *,.atelier-jump *{transition:none!important}}

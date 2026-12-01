@@ -10,14 +10,14 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKERS = {
-    "/": ["Your festival field guide.", "A little magic by your side."],
-    "/play/": ["Play a little festival magic.", "Choose one practice board."],
+    "/": ["Your festival field guide.", "A little magic by your side.", "Enter the shrine atelier"],
+    "/play/": ["Play a little festival magic.", "Choose one practice board.", "Start a browser puzzle"],
     "/lantern-chain-strategy/": ["Lantern chain puzzle strategy", "Find a connected path"],
     "/de/lantern-chain-strategy/": ["Strategie für Laternen-Kettenrätsel", "Einen verbundenen Pfad finden"],
     "/guide/": ["Your first chain", "Meet the bonus helpers", "Powers, obstacles and encounters", "Four kinds of night"],
-    "/world/": ["Night Shrine", "Founder Shrine", "Shrine artwork collection", "Compare bond levels", "Golden Touch"],
+    "/world/": ["Night Shrine", "Founder Shrine", "Shrine artwork collection", "Compare bond levels", "Golden Touch", "The shrine atelier", "Compare companion bonds"],
     "/accessibility/": ["Accessibility work in development"],
-    "/updates/": ["Published release highlights"],
+    "/updates/": ["Published release highlights", "Festival website update"],
     "/help/": ["Frequently asked questions"],
     "/press/": ["Downloadable media"],
     "/privacy.html": ["Privacy"],
@@ -92,9 +92,9 @@ def main():
             elif route in MARKERS:
                 html = body.decode("utf-8")
                 missing = [marker for marker in MARKERS[route] if marker not in html]
-                if route in ("/", "/play/") and f'name="glowfall-site-release" content="{release}"' not in html:
-                    missing.append("homepage release identifier")
-                if route in ("/", "/play/") and f"Website release: {release}" not in html:
+                if route in ("/", "/play/", "/world/") and f'name="glowfall-site-release" content="{release}"' not in html:
+                    missing.append("page release identifier")
+                if route in ("/", "/play/", "/world/") and f"Website release: {release}" not in html:
                     missing.append("visible website release identifier")
                 if missing:
                     raise ValueError("missing expected page markers: " + ", ".join(missing))

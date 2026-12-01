@@ -42,3 +42,7 @@ See [rounds 42–51](docs/festival-rounds-42-51.md) for individual practice, nat
 ## Festival follow-up (rounds 52–61)
 
 See [rounds 52–61](docs/festival-rounds-52-61.md) for verified original spirit portraits, source-based companion roles, native night modifiers and board/path inspection. The website release ID is also visible in the homepage and play-page footers.
+
+## Festival follow-up (rounds 62–71)
+
+See [rounds 62–71](docs/festival-rounds-62-71.md) for the shrine atelier, accessible companion comparisons, gallery filters, direct browser-play shortcuts and updated release checks.
