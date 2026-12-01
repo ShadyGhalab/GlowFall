@@ -1,0 +1,9 @@
+/* Focused festival play surfaces, selectable trail mode and non-interactive chain line. */
+.web-demo-board{position:relative}
+.demo-path-overlay{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden;opacity:.76;filter:drop-shadow(0 0 3px #ffd36d)}
+.web-demo-actions button[aria-pressed=true]{background:#ffcf80;color:#241624;outline:2px solid #fff0bd;outline-offset:2px}
+.demo-round-recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .8rem;padding:0;list-style:none;margin:.85rem 0;color:#e3d7e8;font-size:.82rem}
+.demo-round-recap li{padding:.45rem .55rem;background:#30233d;border-radius:8px;line-height:1.45}
+.web-demo-stage .web-demo-tile:focus-visible{z-index:3}
+@media(max-width:420px){.demo-round-recap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.demo-path-overlay{filter:none}}
