@@ -1,0 +1,323 @@
+{
+  "sourceRepository": "ShadyGhalab/Glowfall-iOS",
+  "nativeRuleBlobs": {
+    "Glowfall/GameTypes.swift": "ef37dec2dd7566a2442a2585dfe6bc5621d388a4",
+    "Glowfall/PlayerProgress.swift": "56b54cc5a068b341a4781d624d3841b3a0859c",
+    "Glowfall/GlowfallMechanics.swift": "964923d057505095fe8d61548a0e495395b9bb7f"
+  },
+  "decorations": [
+    {
+      "id": "moon_lantern_garland",
+      "name": "Moon Lantern Garland",
+      "description": "Soft lanterns frame the night shrine.",
+      "category": "lanternStrings",
+      "level": 2,
+      "region": "Moon Garden",
+      "cost": {
+        "moonSilk": 16
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_moon_garland.webp",
+        "width": 1024,
+        "height": 342,
+        "sha": "049cdf078e04ba5654b586b907cb601415f1f9be",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_moon_garland.webp"
+      }
+    },
+    {
+      "id": "ember_bowl",
+      "name": "Ember Bowl",
+      "description": "A warm bowl glows below the launch path.",
+      "category": "garden",
+      "level": 4,
+      "region": "Ember Ridge",
+      "cost": {
+        "emberCharms": 18
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_ember_bowl.webp",
+        "width": 1024,
+        "height": 683,
+        "sha": "f148deb0ed357b2d15670041a4f315277ebf1d84",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_ember_bowl.webp"
+      }
+    },
+    {
+      "id": "mist_flowers",
+      "name": "Mist Flowers",
+      "description": "Small blooms shimmer around the shrine steps.",
+      "category": "garden",
+      "level": 6,
+      "region": "Mist Lake",
+      "cost": {
+        "moonSilk": 10,
+        "spiritDew": 12
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_mist_flowers.webp",
+        "width": 1024,
+        "height": 512,
+        "sha": "b4cdd5df53e09c2a4679ee66673c62e1002b151f",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_mist_flowers.webp"
+      }
+    },
+    {
+      "id": "tiny_spark_statue",
+      "name": "Tiny Spark Statue",
+      "description": "A tiny spirit marker watches over each run.",
+      "category": "spiritStatues",
+      "level": 8,
+      "region": null,
+      "cost": {
+        "spiritDew": 22
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_spark_statue.webp",
+        "width": 1024,
+        "height": 1238,
+        "sha": "891598574834d9996940f856fb6297b9c0b3d366",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_spark_statue.webp"
+      }
+    },
+    {
+      "id": "aurora_veil",
+      "name": "Aurora Veil",
+      "description": "A quiet ribbon of aurora lights the far sky.",
+      "category": "skyEffects",
+      "level": 11,
+      "region": "Aurora Shrine",
+      "cost": {
+        "moonSilk": 16,
+        "spiritDew": 18
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_aurora_veil.webp",
+        "width": 1024,
+        "height": 342,
+        "sha": "8a288a0869aef3111c419f206637af93412a1eb6",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_aurora_veil.webp"
+      }
+    },
+    {
+      "id": "starfall_bridge_lamps",
+      "name": "Starfall Bridge Lamps",
+      "description": "Bridge lamps add a brave glow to harder nights.",
+      "category": "lanternStrings",
+      "level": 14,
+      "region": "Starfall Bridge",
+      "cost": {
+        "moonSilk": 18,
+        "emberCharms": 16
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_bridge_lamp.webp",
+        "width": 1024,
+        "height": 1324,
+        "sha": "3b639a97621ddab4b94e94af6499712a9cca64a4",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_bridge_lamp.webp"
+      }
+    },
+    {
+      "id": "spirit_pond",
+      "name": "Spirit Pond",
+      "description": "A reflective pond gathers calm moonlight.",
+      "category": "garden",
+      "level": 17,
+      "region": "Mist Lake",
+      "cost": {
+        "spiritDew": 30,
+        "moonSilk": 18
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_spirit_pond.webp",
+        "width": 1024,
+        "height": 512,
+        "sha": "f56b13e2770373011acc44ce1cbfdb8dc005bbf8",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_spirit_pond.webp"
+      }
+    },
+    {
+      "id": "chain_festival_charm",
+      "name": "Chain Festival Charm",
+      "description": "A charm for players who love long chains.",
+      "category": "spiritStatues",
+      "level": 20,
+      "region": "Ember Ridge",
+      "cost": {
+        "emberCharms": 34,
+        "moonSilk": 12
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_festival_charm.webp",
+        "width": 1024,
+        "height": 1536,
+        "sha": "0e3b869a8865f6fa9f4002e907ac1d78c5669a64",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_festival_charm.webp"
+      }
+    },
+    {
+      "id": "moon_bell",
+      "name": "Moon Bell",
+      "description": "A silver bell rings softly when a combo starts.",
+      "category": "spiritStatues",
+      "level": 24,
+      "region": "Moon Garden",
+      "cost": {
+        "moonSilk": 26,
+        "spiritDew": 14
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_moon_bell.webp",
+        "width": 1024,
+        "height": 1536,
+        "sha": "11704ea3d4c7d10fbcc17014e6d4b4c75d145d09",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_moon_bell.webp"
+      }
+    },
+    {
+      "id": "ember_gate",
+      "name": "Ember Gate",
+      "description": "A warm gate frames the shrine path.",
+      "category": "gates",
+      "level": 28,
+      "region": "Ember Ridge",
+      "cost": {
+        "emberCharms": 30,
+        "moonSilk": 20
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_ember_gate.webp",
+        "width": 1024,
+        "height": 683,
+        "sha": "15d982110fa2dea0220ee399823d834d3b6a4cdd",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_ember_gate.webp"
+      }
+    },
+    {
+      "id": "mist_bridge",
+      "name": "Mist Bridge",
+      "description": "A pale bridge arcs over the spirit water.",
+      "category": "garden",
+      "level": 32,
+      "region": "Mist Lake",
+      "cost": {
+        "spiritDew": 32,
+        "moonSilk": 22
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_mist_bridge.webp",
+        "width": 1024,
+        "height": 427,
+        "sha": "c816d91db51bf9f25a3120b31b4da9a3443c0ca9",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_mist_bridge.webp"
+      }
+    },
+    {
+      "id": "aurora_crown",
+      "name": "Aurora Crown",
+      "description": "Ribbons of aurora crown the shrine roof.",
+      "category": "skyEffects",
+      "level": 36,
+      "region": "Aurora Shrine",
+      "cost": {
+        "spiritDew": 30,
+        "emberCharms": 24
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_aurora_crown.webp",
+        "width": 1024,
+        "height": 410,
+        "sha": "b071482a998bb889c8354e7911455bcf30c3fa5b",
+        "new": false,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_aurora_crown.webp"
+      }
+    },
+    {
+      "id": "star_orchard",
+      "name": "Star Orchard",
+      "description": "Little trees hold starlight like fruit.",
+      "category": "lanternStrings",
+      "level": 40,
+      "region": "Starfall Bridge",
+      "cost": {
+        "moonSilk": 40,
+        "spiritDew": 24
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_star_orchard.webp",
+        "width": 1024,
+        "height": 936,
+        "sha": "f1c97fb5bb9878bde3c555308788172d1ea9697a",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_star_orchard.webp"
+      }
+    },
+    {
+      "id": "comet_vane",
+      "name": "Comet Weathervane",
+      "description": "A comet-tailed vane points toward calm skies.",
+      "category": "gates",
+      "level": 45,
+      "region": null,
+      "cost": {
+        "emberCharms": 40,
+        "moonSilk": 30
+      },
+      "art": {
+        "path": "/assets/ios/shrine-comet-vane.png",
+        "width": 1293,
+        "height": 1217,
+        "sha": "af219b0285f6ef2dc3ec9806a2817a1d36168d3a",
+        "new": false,
+        "platform": "Original iOS asset",
+        "source": null
+      }
+    },
+    {
+      "id": "founders_halo",
+      "name": "Restorer's Halo",
+      "description": "A full halo of light for a shrine restored.",
+      "category": "skyEffects",
+      "level": 50,
+      "region": null,
+      "cost": {
+        "moonSilk": 50,
+        "emberCharms": 40,
+        "spiritDew": 40
+      },
+      "art": {
+        "path": "/assets/shrine-art/shrine_founders_halo.webp",
+        "width": 1024,
+        "height": 1024,
+        "sha": "c353e4c8279b1ad35961ff54172e975fb20b9026",
+        "new": true,
+        "platform": "Android development artwork",
+        "source": "android/app/src/main/res/drawable-nodpi/shrine_founders_halo.webp"
+      }
+    }
+  ]
+}

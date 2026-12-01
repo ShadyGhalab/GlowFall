@@ -50,3 +50,7 @@ See [rounds 62–71](docs/festival-rounds-62-71.md) for the shrine atelier, acce
 ## Festival follow-up (rounds 72–81)
 
 See [rounds 72–81](docs/festival-rounds-72-81.md) for the journey atlas, source-defined level explorer, illustrated regional guide, scoring workshop and difficulty reference. No new workflows.
+
+## Festival follow-up (rounds 82–91)
+
+See [rounds 82–91](docs/festival-rounds-82-91.md) for the complete shrine catalog, original artwork, restoration budget planner, cosmetic slot preview and companion bond tool. No new workflows.
