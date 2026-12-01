@@ -26,3 +26,7 @@ Preview at http://localhost:8765. The existing hosting configuration is unchange
 ## Current website release
 
 See [rounds 12–21](docs/festival-rounds-12-21.md) for native artwork provenance, browser drawing acceptance checks and deployment verification. From a checked-out revision, run `python3 scripts/check-live-site.py --cache-bust --strict-content` to compare published assets and pages against the local files. The check is read-only.
+
+## Festival trail (rounds 22–31)
+
+The dedicated `/play/` route uses the same puzzle script as the landing page. Classic and daily remix remain available; the festival trail adds six fixed boards with increasing targets. Use `node --test tests/*.test.mjs` and the read-only release checker before shipping. See [rounds 22–31](docs/festival-rounds-22-31.md).

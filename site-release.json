@@ -1,5 +1,5 @@
 {
-  "release": "festival-2026-12-01-r21",
+  "release": "festival-2026-12-01-r31",
   "homepageMarker": "A different night for every mood.",
   "routes": [
     "/",
@@ -10,12 +10,16 @@
     "/help/",
     "/press/",
     "/privacy.html",
-    "/beta/"
+    "/beta/",
+    "/play/",
+    "/lantern-chain-strategy/",
+    "/de/lantern-chain-strategy/"
   ],
   "assets": [
     "/assets/festival-depth.css",
     "/assets/mini-demo.js",
-    "/assets/ios/shrine-comet-vane.png"
+    "/assets/ios/shrine-comet-vane.png",
+    "/assets/festival-trail.css"
   ],
   "notes": "Website release identifier, not a native app version or deployment receipt."
 }
