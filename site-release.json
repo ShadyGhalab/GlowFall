@@ -1,5 +1,5 @@
 {
-  "release": "festival-2026-12-01-r51",
+  "release": "festival-2026-12-01-r61",
   "homepageMarker": "A different night for every mood.",
   "routes": [
     "/",
@@ -26,7 +26,15 @@
     "/assets/shrine-art/shrine_aurora_veil.webp",
     "/assets/shrine-art/shrine_ember_bowl.webp",
     "/assets/shrine-art/shrine_aurora_crown.webp",
-    "/assets/festival-replay.css"
+    "/assets/festival-replay.css",
+    "/assets/festival-spirits.css",
+    "/assets/festival-review.css",
+    "/assets/spirits/spirit_tiny_spark.webp",
+    "/assets/spirits/spirit_moon_moth.webp",
+    "/assets/spirits/spirit_chain_sprite.webp",
+    "/assets/spirits/spirit_firefly_drifter.webp",
+    "/assets/spirits/spirit_sky_kite.webp",
+    "/assets/spirits/spirit_golden_wisp.webp"
   ],
   "notes": "Website release identifier, not a native app version or deployment receipt."
 }

@@ -10,12 +10,12 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKERS = {
-    "/": ["Your festival field guide.", "A different night for every mood."],
+    "/": ["Your festival field guide.", "A little magic by your side."],
     "/play/": ["Play a little festival magic.", "Choose one practice board."],
     "/lantern-chain-strategy/": ["Lantern chain puzzle strategy", "Find a connected path"],
     "/de/lantern-chain-strategy/": ["Strategie für Laternen-Kettenrätsel", "Einen verbundenen Pfad finden"],
-    "/guide/": ["Your first chain", "Meet the bonus helpers", "Powers, obstacles and encounters"],
-    "/world/": ["Night Shrine", "Founder Shrine", "Inside the native artwork", "Shrine artwork collection"],
+    "/guide/": ["Your first chain", "Meet the bonus helpers", "Powers, obstacles and encounters", "Four kinds of night"],
+    "/world/": ["Night Shrine", "Founder Shrine", "Shrine artwork collection", "Compare bond levels", "Golden Touch"],
     "/accessibility/": ["Accessibility work in development"],
     "/updates/": ["Published release highlights"],
     "/help/": ["Frequently asked questions"],
@@ -94,6 +94,8 @@ def main():
                 missing = [marker for marker in MARKERS[route] if marker not in html]
                 if route in ("/", "/play/") and f'name="glowfall-site-release" content="{release}"' not in html:
                     missing.append("homepage release identifier")
+                if route in ("/", "/play/") and f"Website release: {release}" not in html:
+                    missing.append("visible website release identifier")
                 if missing:
                     raise ValueError("missing expected page markers: " + ", ".join(missing))
             elif not exact:

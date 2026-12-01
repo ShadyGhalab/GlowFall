@@ -38,3 +38,7 @@ The practice controls and shrine artwork collection are documented in [rounds 32
 ## Festival follow-up (rounds 42–51)
 
 See [rounds 42–51](docs/festival-rounds-42-51.md) for individual practice, native gameplay reference, reviewed-media preparation and the read-only JSON deployment audit. No automatic publishing or CI was added.
+
+## Festival follow-up (rounds 52–61)
+
+See [rounds 52–61](docs/festival-rounds-52-61.md) for verified original spirit portraits, source-based companion roles, native night modifiers and board/path inspection. The website release ID is also visible in the homepage and play-page footers.

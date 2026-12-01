@@ -1,0 +1,55 @@
+{
+  "sourceRepository": "ShadyGhalab/Glowfall-iOS",
+  "sourceCommit": "8c86ebd7bbb0ff3d7dfd4ab5c5bdd720fb18a7ab",
+  "platform": "Android development artwork",
+  "portraits": [
+    {
+      "name": "Tiny Spark",
+      "website": "/assets/spirits/spirit_tiny_spark.webp",
+      "source": "android/app/src/main/res/drawable-nodpi/spirit_tiny_spark.webp",
+      "gitBlobSha": "c5c0689389fd91fd54affdd81b808f19a05f7aca",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "Moon Moth",
+      "website": "/assets/spirits/spirit_moon_moth.webp",
+      "source": "android/app/src/main/res/drawable-nodpi/spirit_moon_moth.webp",
+      "gitBlobSha": "be3da536357d95a5db84697a0e1a09fd394578d1",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "Chain Sprite",
+      "website": "/assets/spirits/spirit_chain_sprite.webp",
+      "source": "android/app/src/main/res/drawable-nodpi/spirit_chain_sprite.webp",
+      "gitBlobSha": "2ef355c49a392bcfe107477ea2131aa5eb129197",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "Firefly Drifter",
+      "website": "/assets/spirits/spirit_firefly_drifter.webp",
+      "source": "android/app/src/main/res/drawable-nodpi/spirit_firefly_drifter.webp",
+      "gitBlobSha": "52c5ec84bdb67f67028052666f8ebbd23f315cf9",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "Sky Kite",
+      "website": "/assets/spirits/spirit_sky_kite.webp",
+      "source": "android/app/src/main/res/drawable-nodpi/spirit_sky_kite.webp",
+      "gitBlobSha": "b707f84f4fadf31a4d01b3c6b1952a83c36cd06f",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "Golden Wisp",
+      "website": "/assets/spirits/spirit_golden_wisp.webp",
+      "source": "android/app/src/main/res/drawable-nodpi/spirit_golden_wisp.webp",
+      "gitBlobSha": "cd86ae5f950eabab2a6ed8c1b81e8e7919b384b9",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}
