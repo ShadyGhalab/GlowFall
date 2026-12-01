@@ -38,7 +38,7 @@ test('drawing is opt-in and does not add persistent browser state',()=>{
  const draw=js.split('/* Opt-in pointer drawing.')[1].split('/* Keep the result')[0];
  assert.match(draw,/pointercancel/);
  assert.match(draw,/lostpointercapture/);
- assert.match(draw,/restore the previous one/);
+ assert.match(draw,/restores the previous one/);
  assert.doesNotMatch(draw,/localStorage|fetch\(|sendBeacon|XMLHttpRequest/);
  assert.match(read('assets/festival-depth.css'),/\[data-draw-mode=true\]/);
 });
