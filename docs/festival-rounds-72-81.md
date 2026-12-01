@@ -23,3 +23,5 @@ python3 scripts/check-live-site.py --cache-bust --strict-content
 ```
 
 Release ID: `festival-2026-12-01-r81`. Real-browser layout and device testing remain outstanding; custom-domain deployment freshness must be checked separately.
+
+Validation performed before merge: all 150 source-rule/score combinations (50 levels and 100 chain/combo combinations); six changed HTML pages; 367 local references, 113 fragment references, 53 ARIA references and 39 release manifest entries. The three newly transferred WebP files match their source Git blob identities. The complete local Node test suite and browser-device rendering were not run in this connector environment.
